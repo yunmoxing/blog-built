@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://yunmoxing.github.io/photos/'>
 
-<link rel="stylesheet" href="/scss/style.min.530ee039fd3634277c3ad3bf5ee6302153572dd94e7cdcee6f9a34a54c0f1214.css">
+<link rel="stylesheet" href="/scss/style.min.68ddb5c4e6c82d065344d26b10c4fc80dcf886ce4b237c31a2119866f5674130.css">
 <meta property='og:title' content="相册|photos">
 <meta property='og:description' content="">
 <meta property='og:url' content='https://yunmoxing.github.io/photos/'>
@@ -15,306 +15,14 @@
 <meta name="twitter:title" content="相册|photos">
 <meta name="twitter:description" content="">
     <link rel="shortcut icon" href="/favicon.ico" />
-
-
-<style>
-#cursor {
-    position: fixed;
-    width: 16px;
-    height: 16px;
-    background: #2ED8F1;
-    border-radius: 8px;
-    opacity: 0.25;
-    z-index: 10086;
-    pointer-events: none;
-    transition: 0.2s ease-in-out;
-    transition-property: background, opacity, transform;
-}
-
-#cursor.hidden {
-    opacity: 0;
-}
-
-#cursor.hover {
-    opacity: 0.1;
-    transform: scale(2.5);
-}
-
-#cursor.active {
-    opacity: 0.5;
-    transform: scale(0.5);
-}
-
- 
-.site-name a {
-    background: linear-gradient(90deg, #111111 0%, #4a4a4a 50%, #8a8a8a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: bold;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.site-name a:hover {
-    animation: gradientFlow 6s ease-in-out infinite;
-    transform: scale(1.05);
-    filter: brightness(1.2);
-}
-
- 
-[data-scheme="dark"] .site-name a {
-    background: linear-gradient(90deg, #f2f2f2 0%, #c8c8c8 55%, #9a9a9a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-</style>
-
-<script>
-var CURSOR;
-Math.lerp = (a, b, n) => (1 - n) * a + n * b;
-
-const getStyle = (el, attr) => {
-    try {
-        return window.getComputedStyle
-            ? window.getComputedStyle(el)[attr]
-            : el.currentStyle[attr];
-    } catch (e) {}
-    return "";
-};
-
-class Cursor {
-    constructor() {
-        this.pos = {curr: null, prev: null};
-        this.pt = [];
-        this.create();
-        this.init();
-        this.render();
-    }
-
-    move(left, top) {
-        this.cursor.style["left"] = `${left}px`;
-        this.cursor.style["top"] = `${top}px`;
-    }
-
-    create() {
-        if (!this.cursor) {
-            this.cursor = document.createElement("div");
-            this.cursor.id = "cursor";
-            this.cursor.classList.add("hidden");
-            document.body.append(this.cursor);
-        }
-
-        var el = document.getElementsByTagName('*');
-        for (let i = 0; i < el.length; i++)
-            if (getStyle(el[i], "cursor") == "pointer")
-                this.pt.push(el[i].outerHTML);
-
-        document.body.appendChild((this.scr = document.createElement("style")));
-        this.scr.innerHTML = `* {cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='8px' height='8px'><circle cx='4' cy='4' r='4' fill='%232ED8F1' opacity='.5'/></svg>") 4 4, auto !important}`;
-    }
-
-    refresh() {
-        this.scr.remove();
-        this.cursor.classList.remove("hover");
-        this.cursor.classList.remove("active");
-        this.pos = {curr: null, prev: null};
-        this.pt = [];
-        this.create();
-        this.init();
-        this.render();
-    }
-
-    init() {
-        document.onmouseover  = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.add("hover");
-        document.onmouseout   = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.remove("hover");
-        document.onmousemove  = e => {(this.pos.curr == null) && this.move(e.clientX - 8, e.clientY - 8); this.pos.curr = {x: e.clientX - 8, y: e.clientY - 8}; this.cursor.classList.remove("hidden");};
-        document.onmouseenter = e => this.cursor.classList.remove("hidden");
-        document.onmouseleave = e => this.cursor.classList.add("hidden");
-        document.onmousedown  = e => this.cursor.classList.add("active");
-        document.onmouseup    = e => this.cursor.classList.remove("active");
-    }
-
-    render() {
-        if (this.pos.prev) {
-            this.pos.prev.x = Math.lerp(this.pos.prev.x, this.pos.curr.x, 0.15);
-            this.pos.prev.y = Math.lerp(this.pos.prev.y, this.pos.curr.y, 0.15);
-            this.move(this.pos.prev.x, this.pos.prev.y);
-        } else {
-            this.pos.prev = this.pos.curr;
-        }
-        requestAnimationFrame(() => this.render());
-    }
-}
-
-(() => {
-    
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            CURSOR = new Cursor();
-        });
-    } else {
-        CURSOR = new Cursor();
-    }
-})();
-</script>
-
-
-
-
-
-<style>
- 
-#page-loader {
-    position: fixed;
-    inset: 0;
-    display: none;  
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    background: var(--body-background, #f5f5fa);
-}
-
- 
-@keyframes loaderFadeOut {
-    0% { opacity: 1; transform: scale(1); }
-    60% { opacity: 0.35; transform: scale(1.06); }
-    100% { opacity: 0; transform: scale(1.1); }
-}
-
-#page-loader.is-fading-out {
-    animation: loaderFadeOut 1200ms cubic-bezier(.22,.61,.36,1) forwards;
-    will-change: opacity, transform;
-}
-
- 
-#page-loader.is-fading-out .yin-yang {
-    opacity: 0.25;
-    transition: opacity 800ms ease;
-}
-
- 
-.yin-yang-loader {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 200px;
-}
-.yin-yang {
-     
-    --yin-size: 280px;  
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, white 50%, black 50%);
-    animation: rotate 4s linear infinite;
-    position: relative;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
-    transition: box-shadow 0.3s ease;
-}
-.yin-yang { width: var(--yin-size); height: var(--yin-size); }
-.yin-yang::before,
-.yin-yang::after {
-    content: "";
-    position: absolute;
-    width: calc(var(--yin-size) / 2);
-    height: calc(var(--yin-size) / 2);
-    border-radius: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.yin-yang::before {
-    top: 0;
-    background: black;
-}
-.yin-yang::after {
-    bottom: 0;
-    background: white;
-}
-.yin-yang:hover {
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
-}
-.dot {
-    position: absolute;
-    width: calc(var(--yin-size) * 0.15);
-    height: calc(var(--yin-size) * 0.15);
-    border-radius: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-    animation: pulse 4s ease-in-out infinite;
-}
-.dot.white { background: white; top: calc(var(--yin-size) * 0.25); }
-.dot.black { background: black; bottom: calc(var(--yin-size) * 0.25); }
-@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes pulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.1); } }
-
- 
-[data-scheme="dark"] #page-loader {
-    background: var(--body-background, #0f1115);
-}
-</style>
-
-<div id="page-loader" aria-hidden="true">
-    
-    <div class="yin-yang-loader">
-        <div class="yin-yang" role="status" aria-label="Loading">
-            <div class="dot white"></div>
-            <div class="dot black"></div>
-        </div>
-    </div>
-    
-</div>
-
-<script>
-
-(function initSessionLoadingOnce() {
-    try {
-        var hasVisited = sessionStorage.getItem('visited');
-        var loaderEl = document.getElementById('page-loader');
-        if (!loaderEl) return;
-
-        if (!hasVisited) {
-            
-            loaderEl.style.display = 'flex';
-
-            
-            var onFadeEnd = function() {
-                loaderEl.style.display = 'none';
-                loaderEl.removeEventListener('animationend', onFadeEnd);
-            };
-            var finish = function() {
-                if (!loaderEl) return;
-                loaderEl.addEventListener('animationend', onFadeEnd, { once: true });
-                loaderEl.classList.add('is-fading-out');
-                sessionStorage.setItem('visited', 'true');
-            };
-
-            if (document.readyState === 'complete') {
-                
-                finish();
-            } else {
-                window.addEventListener('load', finish, { once: true });
-            }
-        } else {
-            
-            loaderEl.style.display = 'none';
-        }
-    } catch (e) {
-        
-        var el = document.getElementById('page-loader');
-        if (el) el.style.display = 'none';
-    }
-})();
-</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
 <meta name="msvalidate.01" content="FAC513CEAE2D9EFA777C2EB1C88725ED">
 
 
     </head>
-    <body class="">
+    <body class="template-photos">
     <script>
         (function() {
             const colorSchemeKey = 'StackColorScheme';
@@ -382,7 +90,7 @@ class Cursor {
             
                 <li>
                     <a 
-                        href='https://bilibili.com/3537114014681514'
+                        href='https://space.bilibili.com/3537114014681514'
                         target="_blank"
                         title="Bilibili"
                         rel="me"
@@ -565,314 +273,2664 @@ class Cursor {
 </aside>
 
             <main class="main full-width">
-<div class="button-group">
-    <button class="filter-button" data-category="-">&nbsp;All&nbsp;</button>
-    <button class="filter-button" data-category="日常">#日常</button>
-    <button class="filter-button" data-category="风景">#风景</button>
-    <button class="filter-button" data-category="头像">#头像</button>
-    <button class="filter-button" data-category="壁纸">#壁纸</button>
-    <button class="filter-button" data-category="火车">#火车</button>
 
-</div>
-<div class="gallery-photos page">
-  
-  
-    <a class="gallery-photo" href="/photos/20250829%20%e5%a3%81%e7%ba%b8-%e4%ba%8c%e6%ac%a1%e5%85%83.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250829%20%e5%a3%81%e7%ba%b8-%e4%ba%8c%e6%ac%a1%e5%85%83.jpeg" alt="20250829 壁纸-二次元.jpeg"
-           width="1080" height="1469">
-      <span class="photo-title">壁纸-二次元</span>
-    </a>
+
+
+
+
+
+
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e9%a3%8e%e6%99%af-%e4%b8%9c%e6%96%b9%e6%98%8e%e7%8f%a0.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e9%a3%8e%e6%99%af-%e4%b8%9c%e6%96%b9%e6%98%8e%e7%8f%a0.jpeg" alt="20250903 风景-东方明珠.jpeg"
-           width="1279" height="1706">
-      <span class="photo-title">风景-东方明珠</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e9%a3%8e%e6%99%af-%e9%b8%a1%e9%b8%a3%e5%af%ba.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e9%a3%8e%e6%99%af-%e9%b8%a1%e9%b8%a3%e5%af%ba.jpeg" alt="20250903 风景-鸡鸣寺.jpeg"
-           width="1279" height="1706">
-      <span class="photo-title">风景-鸡鸣寺</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%907.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%907.jpeg" alt="20250903 壁纸-姐姐7.jpeg"
-           width="1440" height="1920">
-      <span class="photo-title">壁纸-姐姐7</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250918%20%e9%a3%8e%e6%99%af-%e5%a4%95%e9%98%b3.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250918%20%e9%a3%8e%e6%99%af-%e5%a4%95%e9%98%b3.jpeg" alt="20250918 风景-夕阳.jpeg"
-           width="1706" height="1279">
-      <span class="photo-title">风景-夕阳</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%be%a1%e5%a7%90.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%be%a1%e5%a7%90.jpeg" alt="20260129 头像-御姐.jpeg"
-           width="1264" height="1203">
-      <span class="photo-title">头像-御姐</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20260129%20%e5%a3%81%e7%ba%b8-%e6%b4%9b%e5%a4%a9%e4%be%9d.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20260129%20%e5%a3%81%e7%ba%b8-%e6%b4%9b%e5%a4%a9%e4%be%9d.jpeg" alt="20260129 壁纸-洛天依.jpeg"
-           width="1279" height="1706">
-      <span class="photo-title">壁纸-洛天依</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20251230%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%901.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20251230%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%901.jpeg" alt="20251230 壁纸-姐姐1.jpeg"
-           width="1280" height="1707">
-      <span class="photo-title">壁纸-姐姐1</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a4%b4%e5%83%8f-%e7%94%b71.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a4%b4%e5%83%8f-%e7%94%b71.jpeg" alt="20250903 头像-男1.jpeg"
-           width="1080" height="1074">
-      <span class="photo-title">头像-男1</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250918%20%e7%81%ab%e8%bd%a6-%e9%87%91%e5%87%a4%e5%87%b0.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250918%20%e7%81%ab%e8%bd%a6-%e9%87%91%e5%87%a4%e5%87%b0.jpeg" alt="20250918 火车-金凤凰.jpeg"
-           width="1706" height="1279">
-      <span class="photo-title">火车-金凤凰</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%8f%a4%e9%a3%8e.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%8f%a4%e9%a3%8e.jpeg" alt="20260129 头像-古风.jpeg"
-           width="1280" height="1280">
-      <span class="photo-title">头像-古风</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20251230%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%902.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20251230%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%902.jpeg" alt="20251230 壁纸-姐姐2.jpeg"
-           width="1280" height="1707">
-      <span class="photo-title">壁纸-姐姐2</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20260129%20%e5%a3%81%e7%ba%b8-%e5%b8%88%e5%a7%90.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20260129%20%e5%a3%81%e7%ba%b8-%e5%b8%88%e5%a7%90.jpeg" alt="20260129 壁纸-师姐.jpeg"
-           width="1280" height="1813">
-      <span class="photo-title">壁纸-师姐</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%905.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%905.jpeg" alt="20250903 壁纸-姐姐5.jpeg"
-           width="1279" height="2274">
-      <span class="photo-title">壁纸-姐姐5</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250918%20%e9%a3%8e%e6%99%af-%e8%93%9d%e5%a4%a9%e7%99%bd%e4%ba%91.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250918%20%e9%a3%8e%e6%99%af-%e8%93%9d%e5%a4%a9%e7%99%bd%e4%ba%91.jpeg" alt="20250918 风景-蓝天白云.jpeg"
-           width="1706" height="1279">
-      <span class="photo-title">风景-蓝天白云</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%908.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%908.jpeg" alt="20250903 壁纸-姐姐8.jpeg"
-           width="1440" height="1920">
-      <span class="photo-title">壁纸-姐姐8</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%906.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%906.jpeg" alt="20250903 壁纸-姐姐6.jpeg"
-           width="1440" height="1920">
-      <span class="photo-title">壁纸-姐姐6</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250918%20%e9%a3%8e%e6%99%af-%e6%98%8e%e6%9c%88%e5%b1%b12.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250918%20%e9%a3%8e%e6%99%af-%e6%98%8e%e6%9c%88%e5%b1%b12.jpeg" alt="20250918 风景-明月山2.jpeg"
-           width="1280" height="1706">
-      <span class="photo-title">风景-明月山2</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%904.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%904.jpeg" alt="20250903 壁纸-姐姐4.jpeg"
-           width="1279" height="2274">
-      <span class="photo-title">壁纸-姐姐4</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%903.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%903.jpeg" alt="20250903 壁纸-姐姐3.jpeg"
-           width="1024" height="1820">
-      <span class="photo-title">壁纸-姐姐3</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%90.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e5%a3%81%e7%ba%b8-%e5%a7%90%e5%a7%90.jpeg" alt="20250903 壁纸-姐姐.jpeg"
-           width="1200" height="1599">
-      <span class="photo-title">壁纸-姐姐</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%b0%8f%e7%8b%97.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%b0%8f%e7%8b%97.jpeg" alt="20260129 头像-小狗.jpeg"
-           width="1205" height="1249">
-      <span class="photo-title">头像-小狗</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250918%20%e9%a3%8e%e6%99%af-%e6%98%8e%e6%9c%88%e5%b1%b11.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250918%20%e9%a3%8e%e6%99%af-%e6%98%8e%e6%9c%88%e5%b1%b11.jpeg" alt="20250918 风景-明月山1.jpeg"
-           width="1706" height="1280">
-      <span class="photo-title">风景-明月山1</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%8f%af%e7%88%b1.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20260129%20%e5%a4%b4%e5%83%8f-%e5%8f%af%e7%88%b1.jpeg" alt="20260129 头像-可爱.jpeg"
-           width="1290" height="1279">
-      <span class="photo-title">头像-可爱</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
-    <a class="gallery-photo" href="/photos/20250903%20%e7%81%ab%e8%bd%a6-%e4%b8%9c%e9%a3%8e.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250903%20%e7%81%ab%e8%bd%a6-%e4%b8%9c%e9%a3%8e.jpeg" alt="20250903 火车-东风.jpeg"
-           width="1706" height="1279">
-      <span class="photo-title">火车-东风</span>
-    </a>
+
     
-  
-    <a class="gallery-photo" href="/photos/20250829%20%e5%a4%b4%e5%83%8f-%e7%ba%bf%e6%9d%a1%e5%b0%8f%e7%8b%971.jpeg" data-fancybox="photos">
-      <img class="photo-img" loading="lazy" decoding="async" src="/photos/20250829%20%e5%a4%b4%e5%83%8f-%e7%ba%bf%e6%9d%a1%e5%b0%8f%e7%8b%971.jpeg" alt="20250829 头像-线条小狗1.jpeg"
-           width="1080" height="1044">
-      <span class="photo-title">头像-线条小狗1</span>
-    </a>
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
     
-  
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+            
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+    
+        
+        
+        
+        
+        
+        
+            
+            
+                
+                
+                
+            
+        
+        
+        
+        
+        
+        
+        
+    
+
+
+
+
+
+
+
+    
+        
+    
+
+    
+        
+    
+
+    
+        
+    
+
+    
+        
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+<div class="album-page">
+    <header class="album-head">
+        <div>
+            <h2 class="article-title album-title">相册</h2>
+            <p class="album-sub">26 张照片 · 4 个文件夹</p>
+        </div>
+        <p class="album-tip">悬停翻开文件夹，点击查看整墙照片</p>
+    </header>
+
+    <div class="folder-grid">
+        
+            
+            
+            
+            <button type="button" class="folder-card"
+                data-category="风景"
+                data-color="#6f9d8b"
+                style="--folder-accent: #6f9d8b; --folder-ink: #3d6b5c; --folder-label-bg: #e8f1ec; --enter-delay: 0ms;"
+                aria-label="打开「风景」文件夹，共 6 张照片">
+                <span class="folder-stage">
+                    <span class="folder-shadow" aria-hidden="true"></span>
+                    <svg class="folder-back" viewBox="0 0 220 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M18 2h78c8 0 15 4 20 10l18 20c5 6 12 10 21 10h45c10 0 18 8 18 18v82c0 10-8 18-18 18H18C8 158 2 152 2 142V18C2 8 8 2 18 2z" fill="var(--folder-back)" stroke="var(--folder-line)" stroke-width="2" stroke-linejoin="round"></path>
+                        <path d="M15 30c0-8.3 6.7-15 15-15h60c7 0 13.2 3.4 17.2 9l16.3 19.5c4.6 5.5 11.3 8.5 18.5 8.5H198" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="folder-photos" data-count="6" aria-hidden="true">
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250903%20%E9%A3%8E%E6%99%AF-%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0_hu_6d2afeefec4c9d13.jpeg" alt="" loading="lazy" decoding="async" width="320" height="427">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250903%20%E9%A3%8E%E6%99%AF-%E9%B8%A1%E9%B8%A3%E5%AF%BA_hu_12e1fe2b3fc5393f.jpeg" alt="" loading="lazy" decoding="async" width="320" height="427">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E8%93%9D%E5%A4%A9%E7%99%BD%E4%BA%91_hu_812b86bb728caaa6.jpeg" alt="" loading="lazy" decoding="async" width="320" height="240">
+                            </span>
+                        
+                    </span>
+                    <span class="folder-front" aria-hidden="true">
+                        <svg class="folder-pattern" viewBox="0 0 220 112" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                            <g opacity=".62">
+                                <g transform="translate(181 74)" stroke="var(--folder-accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M0-7.5c2.6 2.1 2.6 5.4 0 7.5-2.6-2.1-2.6-5.4 0-7.5z"></path>
+                                    <path d="M0 7.5c2.6-2.1 2.6-5.4 0-7.5-2.6 2.1-2.6 5.4 0 7.5z"></path>
+                                    <path d="M-7.5 0c2.1-2.6 5.4-2.6 7.5 0-2.1 2.6-5.4 2.6-7.5 0z"></path>
+                                    <path d="M7.5 0c-2.1-2.6-5.4-2.6-7.5 0 2.1 2.6 5.4 2.6 7.5 0z"></path>
+                                    <circle cx="0" cy="0" r="1.6" fill="var(--folder-accent)" stroke="none"></circle>
+                                </g>
+                                <path d="M199 43c.7 3.7 1.6 4.7 5.2 5.4-3.6.7-4.5 1.7-5.2 5.4-.7-3.7-1.6-4.7-5.2-5.4 3.6-.7 4.5-1.7 5.2-5.4z" fill="var(--folder-accent)" opacity=".55"></path>
+                                <circle cx="158" cy="94" r="1.5" fill="var(--folder-accent)" opacity=".45"></circle>
+                                <circle cx="204" cy="94" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="165" cy="58" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="195" cy="99" r="1" fill="var(--folder-accent)" opacity=".32"></circle>
+                                <circle cx="34" cy="94" r="1.4" fill="var(--folder-accent)" opacity=".34"></circle>
+                                <circle cx="44" cy="88" r="1" fill="var(--folder-accent)" opacity=".3"></circle>
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="folder-label" aria-hidden="true">
+                        <span class="folder-name">风景</span>
+                        <span class="folder-count">6 张</span>
+                    </span>
+                </span>
+            </button>
+        
+            
+            
+            
+            <button type="button" class="folder-card"
+                data-category="头像"
+                data-color="#c98794"
+                style="--folder-accent: #c98794; --folder-ink: #8a505c; --folder-label-bg: #f9ebee; --enter-delay: 70ms;"
+                aria-label="打开「头像」文件夹，共 6 张照片">
+                <span class="folder-stage">
+                    <span class="folder-shadow" aria-hidden="true"></span>
+                    <svg class="folder-back" viewBox="0 0 220 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M18 2h78c8 0 15 4 20 10l18 20c5 6 12 10 21 10h45c10 0 18 8 18 18v82c0 10-8 18-18 18H18C8 158 2 152 2 142V18C2 8 8 2 18 2z" fill="var(--folder-back)" stroke="var(--folder-line)" stroke-width="2" stroke-linejoin="round"></path>
+                        <path d="M15 30c0-8.3 6.7-15 15-15h60c7 0 13.2 3.4 17.2 9l16.3 19.5c4.6 5.5 11.3 8.5 18.5 8.5H198" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="folder-photos" data-count="6" aria-hidden="true">
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250829%20%E5%A4%B4%E5%83%8F-%E7%BA%BF%E6%9D%A1%E5%B0%8F%E7%8B%971_hu_bee6cb692eceb7a2.jpeg" alt="" loading="lazy" decoding="async" width="320" height="309">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250903%20%E5%A4%B4%E5%83%8F-%E7%94%B71_hu_39c260527cbdeab3.jpeg" alt="" loading="lazy" decoding="async" width="320" height="318">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%8F%A4%E9%A3%8E_hu_e7b88c7c4c556ee0.jpeg" alt="" loading="lazy" decoding="async" width="320" height="320">
+                            </span>
+                        
+                    </span>
+                    <span class="folder-front" aria-hidden="true">
+                        <svg class="folder-pattern" viewBox="0 0 220 112" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                            <g opacity=".62">
+                                <g transform="translate(181 74)" stroke="var(--folder-accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M0-7.5c2.6 2.1 2.6 5.4 0 7.5-2.6-2.1-2.6-5.4 0-7.5z"></path>
+                                    <path d="M0 7.5c2.6-2.1 2.6-5.4 0-7.5-2.6 2.1-2.6 5.4 0 7.5z"></path>
+                                    <path d="M-7.5 0c2.1-2.6 5.4-2.6 7.5 0-2.1 2.6-5.4 2.6-7.5 0z"></path>
+                                    <path d="M7.5 0c-2.1-2.6-5.4-2.6-7.5 0 2.1 2.6 5.4 2.6 7.5 0z"></path>
+                                    <circle cx="0" cy="0" r="1.6" fill="var(--folder-accent)" stroke="none"></circle>
+                                </g>
+                                <path d="M199 43c.7 3.7 1.6 4.7 5.2 5.4-3.6.7-4.5 1.7-5.2 5.4-.7-3.7-1.6-4.7-5.2-5.4 3.6-.7 4.5-1.7 5.2-5.4z" fill="var(--folder-accent)" opacity=".55"></path>
+                                <circle cx="158" cy="94" r="1.5" fill="var(--folder-accent)" opacity=".45"></circle>
+                                <circle cx="204" cy="94" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="165" cy="58" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="195" cy="99" r="1" fill="var(--folder-accent)" opacity=".32"></circle>
+                                <circle cx="34" cy="94" r="1.4" fill="var(--folder-accent)" opacity=".34"></circle>
+                                <circle cx="44" cy="88" r="1" fill="var(--folder-accent)" opacity=".3"></circle>
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="folder-label" aria-hidden="true">
+                        <span class="folder-name">头像</span>
+                        <span class="folder-count">6 张</span>
+                    </span>
+                </span>
+            </button>
+        
+            
+            
+            
+            <button type="button" class="folder-card"
+                data-category="壁纸"
+                data-color="#8f84cf"
+                style="--folder-accent: #8f84cf; --folder-ink: #5a519c; --folder-label-bg: #efecfa; --enter-delay: 140ms;"
+                aria-label="打开「壁纸」文件夹，共 12 张照片">
+                <span class="folder-stage">
+                    <span class="folder-shadow" aria-hidden="true"></span>
+                    <svg class="folder-back" viewBox="0 0 220 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M18 2h78c8 0 15 4 20 10l18 20c5 6 12 10 21 10h45c10 0 18 8 18 18v82c0 10-8 18-18 18H18C8 158 2 152 2 142V18C2 8 8 2 18 2z" fill="var(--folder-back)" stroke="var(--folder-line)" stroke-width="2" stroke-linejoin="round"></path>
+                        <path d="M15 30c0-8.3 6.7-15 15-15h60c7 0 13.2 3.4 17.2 9l16.3 19.5c4.6 5.5 11.3 8.5 18.5 8.5H198" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="folder-photos" data-count="12" aria-hidden="true">
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250829%20%E5%A3%81%E7%BA%B8-%E4%BA%8C%E6%AC%A1%E5%85%83_hu_f3e66872cc6eaad4.jpeg" alt="" loading="lazy" decoding="async" width="320" height="435">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%90_hu_45c838caa5640b2a.jpeg" alt="" loading="lazy" decoding="async" width="320" height="426">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%903_hu_ef5c5cc0e2750f64.jpeg" alt="" loading="lazy" decoding="async" width="320" height="569">
+                            </span>
+                        
+                    </span>
+                    <span class="folder-front" aria-hidden="true">
+                        <svg class="folder-pattern" viewBox="0 0 220 112" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                            <g opacity=".62">
+                                <g transform="translate(181 74)" stroke="var(--folder-accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M0-7.5c2.6 2.1 2.6 5.4 0 7.5-2.6-2.1-2.6-5.4 0-7.5z"></path>
+                                    <path d="M0 7.5c2.6-2.1 2.6-5.4 0-7.5-2.6 2.1-2.6 5.4 0 7.5z"></path>
+                                    <path d="M-7.5 0c2.1-2.6 5.4-2.6 7.5 0-2.1 2.6-5.4 2.6-7.5 0z"></path>
+                                    <path d="M7.5 0c-2.1-2.6-5.4-2.6-7.5 0 2.1 2.6 5.4 2.6 7.5 0z"></path>
+                                    <circle cx="0" cy="0" r="1.6" fill="var(--folder-accent)" stroke="none"></circle>
+                                </g>
+                                <path d="M199 43c.7 3.7 1.6 4.7 5.2 5.4-3.6.7-4.5 1.7-5.2 5.4-.7-3.7-1.6-4.7-5.2-5.4 3.6-.7 4.5-1.7 5.2-5.4z" fill="var(--folder-accent)" opacity=".55"></path>
+                                <circle cx="158" cy="94" r="1.5" fill="var(--folder-accent)" opacity=".45"></circle>
+                                <circle cx="204" cy="94" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="165" cy="58" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="195" cy="99" r="1" fill="var(--folder-accent)" opacity=".32"></circle>
+                                <circle cx="34" cy="94" r="1.4" fill="var(--folder-accent)" opacity=".34"></circle>
+                                <circle cx="44" cy="88" r="1" fill="var(--folder-accent)" opacity=".3"></circle>
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="folder-label" aria-hidden="true">
+                        <span class="folder-name">壁纸</span>
+                        <span class="folder-count">12 张</span>
+                    </span>
+                </span>
+            </button>
+        
+            
+            
+            
+            <button type="button" class="folder-card"
+                data-category="火车"
+                data-color="#c2925b"
+                style="--folder-accent: #c2925b; --folder-ink: #865c30; --folder-label-bg: #f9eee0; --enter-delay: 210ms;"
+                aria-label="打开「火车」文件夹，共 2 张照片">
+                <span class="folder-stage">
+                    <span class="folder-shadow" aria-hidden="true"></span>
+                    <svg class="folder-back" viewBox="0 0 220 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M18 2h78c8 0 15 4 20 10l18 20c5 6 12 10 21 10h45c10 0 18 8 18 18v82c0 10-8 18-18 18H18C8 158 2 152 2 142V18C2 8 8 2 18 2z" fill="var(--folder-back)" stroke="var(--folder-line)" stroke-width="2" stroke-linejoin="round"></path>
+                        <path d="M15 30c0-8.3 6.7-15 15-15h60c7 0 13.2 3.4 17.2 9l16.3 19.5c4.6 5.5 11.3 8.5 18.5 8.5H198" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="folder-photos" data-count="2" aria-hidden="true">
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250903%20%E7%81%AB%E8%BD%A6-%E4%B8%9C%E9%A3%8E_hu_ce94a59e36fcc849.jpeg" alt="" loading="lazy" decoding="async" width="320" height="240">
+                            </span>
+                        
+                            <span class="folder-photo">
+                                <img src="/photos/20250918%20%E7%81%AB%E8%BD%A6-%E9%87%91%E5%87%A4%E5%87%B0_hu_c24fcab663f31953.jpeg" alt="" loading="lazy" decoding="async" width="320" height="240">
+                            </span>
+                        
+                    </span>
+                    <span class="folder-front" aria-hidden="true">
+                        <svg class="folder-pattern" viewBox="0 0 220 112" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                            <g opacity=".62">
+                                <g transform="translate(181 74)" stroke="var(--folder-accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M0-7.5c2.6 2.1 2.6 5.4 0 7.5-2.6-2.1-2.6-5.4 0-7.5z"></path>
+                                    <path d="M0 7.5c2.6-2.1 2.6-5.4 0-7.5-2.6 2.1-2.6 5.4 0 7.5z"></path>
+                                    <path d="M-7.5 0c2.1-2.6 5.4-2.6 7.5 0-2.1 2.6-5.4 2.6-7.5 0z"></path>
+                                    <path d="M7.5 0c-2.1-2.6-5.4-2.6-7.5 0 2.1 2.6 5.4 2.6 7.5 0z"></path>
+                                    <circle cx="0" cy="0" r="1.6" fill="var(--folder-accent)" stroke="none"></circle>
+                                </g>
+                                <path d="M199 43c.7 3.7 1.6 4.7 5.2 5.4-3.6.7-4.5 1.7-5.2 5.4-.7-3.7-1.6-4.7-5.2-5.4 3.6-.7 4.5-1.7 5.2-5.4z" fill="var(--folder-accent)" opacity=".55"></path>
+                                <circle cx="158" cy="94" r="1.5" fill="var(--folder-accent)" opacity=".45"></circle>
+                                <circle cx="204" cy="94" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="165" cy="58" r="1.3" fill="var(--folder-accent)" opacity=".38"></circle>
+                                <circle cx="195" cy="99" r="1" fill="var(--folder-accent)" opacity=".32"></circle>
+                                <circle cx="34" cy="94" r="1.4" fill="var(--folder-accent)" opacity=".34"></circle>
+                                <circle cx="44" cy="88" r="1" fill="var(--folder-accent)" opacity=".3"></circle>
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="folder-label" aria-hidden="true">
+                        <span class="folder-name">火车</span>
+                        <span class="folder-count">2 张</span>
+                    </span>
+                </span>
+            </button>
+        
+    </div>
+
+    
+    <div class="album-wall" id="albumWall" role="dialog" aria-modal="true" aria-labelledby="wallTitle" aria-hidden="true">
+        <div class="wall-scroll">
+            <header class="wall-bar">
+                <button type="button" class="wall-back" id="wallBack">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+                    <span>返回相册</span>
+                </button>
+                <div class="wall-heading">
+                    <h3 class="wall-title" id="wallTitle"></h3>
+                    <span class="wall-count" id="wallCount"></span>
+                </div>
+                <button type="button" class="wall-close" id="wallClose" aria-label="关闭照片墙">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>
+                </button>
+            </header>
+
+            <div class="wall-body">
+                
+                
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    <div class="polaroid-wall cols-3" data-wall="风景" data-count="6" hidden>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2.6deg; --offset: 0px; --delay: 0ms;"
+                                data-full="/photos/20250903%20%E9%A3%8E%E6%99%AF-%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0.jpeg"
+                                data-title="东方明珠"
+                                data-date="2025年9月3日"
+                                data-category="风景"
+                                data-w="1279"
+                                data-h="1706"
+                                aria-label="查看照片：东方明珠">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E9%A3%8E%E6%99%AF-%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0_hu_d9ebdd27735fa1ae.jpeg" alt="东方明珠" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">东方明珠</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.8deg; --offset: 14px; --delay: 45ms;"
+                                data-full="/photos/20250903%20%E9%A3%8E%E6%99%AF-%E9%B8%A1%E9%B8%A3%E5%AF%BA.jpeg"
+                                data-title="鸡鸣寺"
+                                data-date="2025年9月3日"
+                                data-category="风景"
+                                data-w="1279"
+                                data-h="1706"
+                                aria-label="查看照片：鸡鸣寺">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E9%A3%8E%E6%99%AF-%E9%B8%A1%E9%B8%A3%E5%AF%BA_hu_7a70ca1e8a6364b.jpeg" alt="鸡鸣寺" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">鸡鸣寺</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -1.4deg; --offset: -6px; --delay: 90ms;"
+                                data-full="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E8%93%9D%E5%A4%A9%E7%99%BD%E4%BA%91_hu_f4136dd539144a81.jpeg"
+                                data-title="蓝天白云"
+                                data-date="2025年9月18日"
+                                data-category="风景"
+                                data-w="1400"
+                                data-h="1050"
+                                aria-label="查看照片：蓝天白云">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E8%93%9D%E5%A4%A9%E7%99%BD%E4%BA%91_hu_f9c0f774d1524cb6.jpeg" alt="蓝天白云" width="720" height="540" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">蓝天白云</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 2.4deg; --offset: 10px; --delay: 135ms;"
+                                data-full="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E6%98%8E%E6%9C%88%E5%B1%B11_hu_3ec8311c220f73db.jpeg"
+                                data-title="明月山1"
+                                data-date="2025年9月18日"
+                                data-category="风景"
+                                data-w="1400"
+                                data-h="1050"
+                                aria-label="查看照片：明月山1">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E6%98%8E%E6%9C%88%E5%B1%B11_hu_e3628e07e28a366.jpeg" alt="明月山1" width="720" height="540" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">明月山1</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2deg; --offset: -12px; --delay: 180ms;"
+                                data-full="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E6%98%8E%E6%9C%88%E5%B1%B12.jpeg"
+                                data-title="明月山2"
+                                data-date="2025年9月18日"
+                                data-category="风景"
+                                data-w="1280"
+                                data-h="1706"
+                                aria-label="查看照片：明月山2">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E6%98%8E%E6%9C%88%E5%B1%B12_hu_ea4d67c45866259f.jpeg" alt="明月山2" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">明月山2</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.2deg; --offset: 6px; --delay: 225ms;"
+                                data-full="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E5%A4%95%E9%98%B3_hu_cbc3386e5357fdd5.jpeg"
+                                data-title="夕阳"
+                                data-date="2025年9月18日"
+                                data-category="风景"
+                                data-w="1400"
+                                data-h="1050"
+                                aria-label="查看照片：夕阳">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250918%20%E9%A3%8E%E6%99%AF-%E5%A4%95%E9%98%B3_hu_47fd60595b3d3890.jpeg" alt="夕阳" width="720" height="540" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">夕阳</span>
+                            </button>
+                        
+                    </div>
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    <div class="polaroid-wall cols-3" data-wall="头像" data-count="6" hidden>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2.6deg; --offset: 0px; --delay: 0ms;"
+                                data-full="/photos/20250829%20%E5%A4%B4%E5%83%8F-%E7%BA%BF%E6%9D%A1%E5%B0%8F%E7%8B%971.jpeg"
+                                data-title="线条小狗1"
+                                data-date="2025年8月29日"
+                                data-category="头像"
+                                data-w="1080"
+                                data-h="1044"
+                                aria-label="查看照片：线条小狗1">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250829%20%E5%A4%B4%E5%83%8F-%E7%BA%BF%E6%9D%A1%E5%B0%8F%E7%8B%971_hu_e388ac43a8814f9a.jpeg" alt="线条小狗1" width="720" height="696" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">线条小狗1</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.8deg; --offset: 14px; --delay: 45ms;"
+                                data-full="/photos/20250903%20%E5%A4%B4%E5%83%8F-%E7%94%B71.jpeg"
+                                data-title="男1"
+                                data-date="2025年9月3日"
+                                data-category="头像"
+                                data-w="1080"
+                                data-h="1074"
+                                aria-label="查看照片：男1">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A4%B4%E5%83%8F-%E7%94%B71_hu_e9f80842bcb1eae7.jpeg" alt="男1" width="720" height="716" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">男1</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -1.4deg; --offset: -6px; --delay: 90ms;"
+                                data-full="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%8F%A4%E9%A3%8E.jpeg"
+                                data-title="古风"
+                                data-date="2026年1月29日"
+                                data-category="头像"
+                                data-w="1280"
+                                data-h="1280"
+                                aria-label="查看照片：古风">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%8F%A4%E9%A3%8E_hu_cf11a01707cc67d1.jpeg" alt="古风" width="720" height="720" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">古风</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 2.4deg; --offset: 10px; --delay: 135ms;"
+                                data-full="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%8F%AF%E7%88%B1.jpeg"
+                                data-title="可爱"
+                                data-date="2026年1月29日"
+                                data-category="头像"
+                                data-w="1290"
+                                data-h="1279"
+                                aria-label="查看照片：可爱">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%8F%AF%E7%88%B1_hu_1a3b93b3db34ee2f.jpeg" alt="可爱" width="720" height="714" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">可爱</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2deg; --offset: -12px; --delay: 180ms;"
+                                data-full="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%B0%8F%E7%8B%97.jpeg"
+                                data-title="小狗"
+                                data-date="2026年1月29日"
+                                data-category="头像"
+                                data-w="1205"
+                                data-h="1249"
+                                aria-label="查看照片：小狗">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%B0%8F%E7%8B%97_hu_a67fdca5ab7f448.jpeg" alt="小狗" width="720" height="746" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">小狗</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.2deg; --offset: 6px; --delay: 225ms;"
+                                data-full="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%BE%A1%E5%A7%90.jpeg"
+                                data-title="御姐"
+                                data-date="2026年1月29日"
+                                data-category="头像"
+                                data-w="1264"
+                                data-h="1203"
+                                aria-label="查看照片：御姐">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20260129%20%E5%A4%B4%E5%83%8F-%E5%BE%A1%E5%A7%90_hu_e1ee0f5aad32bee2.jpeg" alt="御姐" width="720" height="685" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">御姐</span>
+                            </button>
+                        
+                    </div>
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    <div class="polaroid-wall cols-4" data-wall="壁纸" data-count="12" hidden>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2.6deg; --offset: 0px; --delay: 0ms;"
+                                data-full="/photos/20250829%20%E5%A3%81%E7%BA%B8-%E4%BA%8C%E6%AC%A1%E5%85%83.jpeg"
+                                data-title="二次元"
+                                data-date="2025年8月29日"
+                                data-category="壁纸"
+                                data-w="1080"
+                                data-h="1469"
+                                aria-label="查看照片：二次元">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250829%20%E5%A3%81%E7%BA%B8-%E4%BA%8C%E6%AC%A1%E5%85%83_hu_a72644b2ab0e8db4.jpeg" alt="二次元" width="720" height="979" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">二次元</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.8deg; --offset: 14px; --delay: 45ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%90.jpeg"
+                                data-title="姐姐"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1200"
+                                data-h="1599"
+                                aria-label="查看照片：姐姐">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%90_hu_9e3c7f7941a61424.jpeg" alt="姐姐" width="720" height="959" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -1.4deg; --offset: -6px; --delay: 90ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%903.jpeg"
+                                data-title="姐姐3"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1024"
+                                data-h="1820"
+                                aria-label="查看照片：姐姐3">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%903_hu_7479d691156afc99.jpeg" alt="姐姐3" width="720" height="1280" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐3</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 2.4deg; --offset: 10px; --delay: 135ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%904.jpeg"
+                                data-title="姐姐4"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1279"
+                                data-h="2274"
+                                aria-label="查看照片：姐姐4">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%904_hu_480d74dfe81dd7c5.jpeg" alt="姐姐4" width="720" height="1280" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐4</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2deg; --offset: -12px; --delay: 180ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%905.jpeg"
+                                data-title="姐姐5"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1279"
+                                data-h="2274"
+                                aria-label="查看照片：姐姐5">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%905_hu_52054759c0775322.jpeg" alt="姐姐5" width="720" height="1280" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐5</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.2deg; --offset: 6px; --delay: 225ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%906_hu_6788823547bc6851.jpeg"
+                                data-title="姐姐6"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1400"
+                                data-h="1867"
+                                aria-label="查看照片：姐姐6">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%906_hu_1b78690a6b4701ab.jpeg" alt="姐姐6" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐6</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 2.8deg; --offset: -4px; --delay: 270ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%907_hu_b7ff1b6c3c70e46b.jpeg"
+                                data-title="姐姐7"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1400"
+                                data-h="1867"
+                                aria-label="查看照片：姐姐7">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%907_hu_c5bcb8a4dddf757f.jpeg" alt="姐姐7" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐7</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -1.6deg; --offset: 12px; --delay: 315ms;"
+                                data-full="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%908_hu_d051f01c7cf85198.jpeg"
+                                data-title="姐姐8"
+                                data-date="2025年9月3日"
+                                data-category="壁纸"
+                                data-w="1400"
+                                data-h="1867"
+                                aria-label="查看照片：姐姐8">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%908_hu_ac30e2301c98172a.jpeg" alt="姐姐8" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐8</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2.6deg; --offset: 0px; --delay: 360ms;"
+                                data-full="/photos/20251230%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%901.jpeg"
+                                data-title="姐姐1"
+                                data-date="2025年12月30日"
+                                data-category="壁纸"
+                                data-w="1280"
+                                data-h="1707"
+                                aria-label="查看照片：姐姐1">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20251230%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%901_hu_5e9c064a6a62c8c9.jpeg" alt="姐姐1" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐1</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.8deg; --offset: 14px; --delay: 405ms;"
+                                data-full="/photos/20251230%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%902.jpeg"
+                                data-title="姐姐2"
+                                data-date="2025年12月30日"
+                                data-category="壁纸"
+                                data-w="1280"
+                                data-h="1707"
+                                aria-label="查看照片：姐姐2">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20251230%20%E5%A3%81%E7%BA%B8-%E5%A7%90%E5%A7%902_hu_5f7c3e929eecd501.jpeg" alt="姐姐2" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">姐姐2</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -1.4deg; --offset: -6px; --delay: 450ms;"
+                                data-full="/photos/20260129%20%E5%A3%81%E7%BA%B8-%E6%B4%9B%E5%A4%A9%E4%BE%9D.jpeg"
+                                data-title="洛天依"
+                                data-date="2026年1月29日"
+                                data-category="壁纸"
+                                data-w="1279"
+                                data-h="1706"
+                                aria-label="查看照片：洛天依">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20260129%20%E5%A3%81%E7%BA%B8-%E6%B4%9B%E5%A4%A9%E4%BE%9D_hu_b1af83b5719b82fb.jpeg" alt="洛天依" width="720" height="960" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">洛天依</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 2.4deg; --offset: 10px; --delay: 495ms;"
+                                data-full="/photos/20260129%20%E5%A3%81%E7%BA%B8-%E5%B8%88%E5%A7%90.jpeg"
+                                data-title="师姐"
+                                data-date="2026年1月29日"
+                                data-category="壁纸"
+                                data-w="1280"
+                                data-h="1813"
+                                aria-label="查看照片：师姐">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20260129%20%E5%A3%81%E7%BA%B8-%E5%B8%88%E5%A7%90_hu_2be966c9b67d6081.jpeg" alt="师姐" width="720" height="1020" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">师姐</span>
+                            </button>
+                        
+                    </div>
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    <div class="polaroid-wall cols-2" data-wall="火车" data-count="2" hidden>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: -2.6deg; --offset: 0px; --delay: 0ms;"
+                                data-full="/photos/20250903%20%E7%81%AB%E8%BD%A6-%E4%B8%9C%E9%A3%8E_hu_c2b33165b3487b66.jpeg"
+                                data-title="东风"
+                                data-date="2025年9月3日"
+                                data-category="火车"
+                                data-w="1400"
+                                data-h="1050"
+                                aria-label="查看照片：东风">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250903%20%E7%81%AB%E8%BD%A6-%E4%B8%9C%E9%A3%8E_hu_5fb828f7e0fb6151.jpeg" alt="东风" width="720" height="540" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">东风</span>
+                            </button>
+                        
+                            <button type="button" class="polaroid"
+                                style="--tilt: 1.8deg; --offset: 14px; --delay: 45ms;"
+                                data-full="/photos/20250918%20%E7%81%AB%E8%BD%A6-%E9%87%91%E5%87%A4%E5%87%B0_hu_edd43bd5aedb33d2.jpeg"
+                                data-title="金凤凰"
+                                data-date="2025年9月18日"
+                                data-category="火车"
+                                data-w="1400"
+                                data-h="1050"
+                                aria-label="查看照片：金凤凰">
+                                <span class="polaroid-photo">
+                                    <img src="/photos/20250918%20%E7%81%AB%E8%BD%A6-%E9%87%91%E5%87%A4%E5%87%B0_hu_93f06198e4495e53.jpeg" alt="金凤凰" width="720" height="540" loading="lazy" decoding="async">
+                                </span>
+                                <span class="polaroid-caption">金凤凰</span>
+                            </button>
+                        
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="查看照片" aria-hidden="true">
+        <div class="viewer-bg" aria-hidden="true"><img id="viewerBg" alt=""></div>
+        <div class="viewer-top">
+            <span class="viewer-count" id="viewerCount"></span>
+            <button type="button" class="viewer-close" id="viewerClose" aria-label="关闭大图">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <button type="button" class="viewer-nav viewer-prev" id="viewerPrev" aria-label="上一张">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <button type="button" class="viewer-nav viewer-next" id="viewerNext" aria-label="下一张">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+        </button>
+        <figure class="viewer-card" id="viewerCard">
+            <div class="viewer-photo"><img id="viewerImg" alt=""></div>
+            <figcaption class="viewer-caption">
+                <div class="viewer-title" id="viewerTitle"></div>
+                <div class="viewer-date" id="viewerDate"></div>
+                <p class="viewer-desc" id="viewerDesc"></p>
+            </figcaption>
+        </figure>
+    </div>
 </div>
 
 <style>
-.gallery-photos {
-    width: 100%;
-    column-count: 4;
-    column-gap: 0;
-}
-.gallery-photo {
-    display: block;
-    break-inside: avoid;
-    position: relative;
+ 
+html.album-lock,
+html.album-lock body {
     overflow: hidden;
-    border-radius: 20px;
-    padding: 8px;
-    transition: opacity .35s ease, filter .35s ease;
 }
-.gallery-photo.faded{opacity: 0.2;filter: grayscale(20%);}
-.gallery-photo img{
-    display: block;
-    width:100%;
-    height:auto;
-    border-radius: inherit;
-    padding:0;
-    animation: fadeIn 1s;
-    cursor: pointer;
-    transition: all .4s ease-in-out;
+
+.album-page {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding-bottom: 48px;
 }
-.gallery-photo span.photo-title{
-    padding:0px 8px;
-    display:none;
-    animation: fadeIn 1s;
-    position:absolute;
-    bottom:4px;
-    left:4px;
-    border-radius:10px;
-    background-color: #a3dfff;
-    color: #000000;
-    font-size:1.2rem
-}
-.gallery-photo:hover span.photo-title,.gallery-photo:focus-visible span.photo-title{display:block;}
-.gallery-photo:hover img{transform: scale(1.1);}
-.button-group {
+
+.album-head {
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
     flex-wrap: wrap;
-    gap: 10px 18px;
-    justify-content: center;
+    margin-bottom: 10px;
 }
-.filter-button {
-    padding: 8px;
-    background-color: var(--card-background);
-    color: #75daff;
-    border: none;
-    border-radius: 5px;
+
+.album-title {
+    margin: 0 !important;
+}
+
+.album-sub {
+    margin: 6px 0 0;
+    color: var(--card-text-color-secondary);
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+}
+
+.album-tip {
+    margin: 0 0 4px;
+    color: var(--card-text-color-tertiary);
+    font-size: 1.2rem;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 26px;
+    padding-top: 12px;
+}
+
+.folder-card {
+    --folder-back: #f6f5f3;
+    --folder-front: #fefdfc;
+    --folder-hi: #ffffff;
+    --folder-lo: #f8f7f5;
+    --folder-line: #d3cdc5;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    margin: 0;
+    padding: 62px 0 0;
+    width: 100%;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    animation: folderIn 0.5s cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+    animation-delay: var(--enter-delay, 0ms);
 }
-.filter-button:hover {color: #5e88f7;}
-.selected-button {
-    background-color: #CCE8CF;
-    color: #000;
+
+.folder-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 6px;
+    border-radius: 18px;
 }
-@media screen and (max-width: 1280px) {
-    .gallery-photos{column-count:3;}
+
+.folder-stage {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 220 / 160;
+    transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.3, 1);
 }
-@media screen and (max-width: 860px) {
-    .gallery-photos{column-count:2;}
+
+ 
+.folder-stage,
+.folder-stage * {
+    pointer-events: none;
 }
-@media screen and (max-width: 540px) {
-    .button-group {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 100px));
-        gap: 10px;
-        padding: 0 8px;
+
+.folder-shadow {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: -7%;
+    height: 18%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(70, 60, 50, 0.13) 0%, rgba(70, 60, 50, 0.055) 46%, rgba(70, 60, 50, 0) 74%);
+    transform-origin: center;
+    transition: transform 0.38s ease, opacity 0.38s ease;
+}
+
+[data-scheme="dark"] .folder-card {
+    --folder-back: #302f2e;
+    --folder-front: #383736;
+    --folder-hi: #434140;
+    --folder-lo: #32312f;
+    --folder-line: #70675e;
+}
+
+[data-scheme="dark"] .folder-shadow {
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.18) 46%, rgba(0, 0, 0, 0) 74%);
+}
+
+.folder-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+}
+
+.folder-photos {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.folder-photo {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    width: 46%;
+    margin-left: -23%;
+    aspect-ratio: 4 / 5;
+    padding: 4px 4px 13px;
+    box-sizing: border-box;
+    background: #fffdfa;
+    border-radius: 3px;
+    box-shadow: 0 3px 8px rgba(70, 60, 50, 0.13), 0 0 0 1px rgba(160, 150, 140, 0.12);
+    transition: transform 0.48s cubic-bezier(0.22, 0.9, 0.3, 1), box-shadow 0.35s ease;
+}
+
+[data-scheme="dark"] .folder-photo {
+    background: #f0ece5;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.folder-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1px;
+    background: #efede8;
+}
+
+.folder-photo:nth-child(1) {
+    transform: translateX(-17%) rotate(-6deg);
+    z-index: 2;
+}
+
+.folder-photo:nth-child(2) {
+    transform: translateX(0) rotate(1deg) translateY(-2%);
+    z-index: 4;
+}
+
+.folder-photo:nth-child(3) {
+    transform: translateX(17%) rotate(6deg);
+    z-index: 3;
+}
+
+.folder-photos[data-count="2"] .folder-photo:nth-child(1) {
+    transform: translateX(-14%) rotate(-7deg);
+    z-index: 3;
+}
+
+.folder-photos[data-count="2"] .folder-photo:nth-child(2) {
+    transform: translateX(14%) rotate(6deg) translateY(-2%);
+    z-index: 4;
+}
+
+.folder-photos[data-count="1"] .folder-photo:nth-child(1) {
+    transform: translateX(0) rotate(-2.5deg);
+    z-index: 4;
+}
+
+.folder-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 68%;
+    z-index: 5;
+    display: block;
+    border-radius: 12px 12px 17px 17px;
+    background: linear-gradient(165deg, var(--folder-hi) 0%, var(--folder-front) 48%, var(--folder-lo) 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(190, 182, 173, 0.44), inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 5px rgba(110, 100, 90, 0.035), 0 8px 16px rgba(70, 60, 50, 0.09);
+    transform-origin: 50% 100%;
+    transition: transform 0.46s cubic-bezier(0.22, 0.9, 0.3, 1), box-shadow 0.38s ease;
+    overflow: hidden;
+}
+
+.folder-front::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 7px 7px 11px 11px;
+    border: 1px solid rgba(170, 162, 153, 0.17);
+    pointer-events: none;
+}
+
+[data-scheme="dark"] .folder-front {
+    box-shadow: inset 0 0 0 1.5px rgba(200, 188, 174, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -3px 5px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.34);
+}
+
+[data-scheme="dark"] .folder-front::before {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-scheme="dark"] .folder-front::after {
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+[data-scheme="dark"] .folder-back path:last-child {
+    stroke: rgba(255, 255, 255, 0.12);
+}
+
+.folder-front::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -70%;
+    width: 42%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.folder-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.folder-label {
+    position: absolute;
+    z-index: 6;
+    top: 5%;
+    left: 4.5%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.3em 0.6em 0.32em;
+    border-radius: 6px;
+    background: var(--folder-label-bg, #fbf7ee);
+    color: var(--folder-ink, #35566e);
+    box-shadow: 0 2px 5px rgba(80, 65, 50, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 1.5px rgba(150, 140, 130, 0.12);
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    line-height: 1.22;
+    white-space: nowrap;
+    transition: transform 0.32s ease, box-shadow 0.32s ease;
+}
+
+.folder-label::before {
+    content: "";
+    width: 0.42em;
+    height: 0.42em;
+    flex: none;
+    border-radius: 50%;
+    background: var(--folder-accent, #6f95b1);
+    opacity: 0.9;
+}
+
+[data-scheme="dark"] .folder-label {
+    background: color-mix(in srgb, var(--folder-accent) 24%, #2b2a29);
+    color: color-mix(in srgb, var(--folder-accent) 38%, #f2ede5);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-scheme="dark"] .folder-label::before {
+    background: color-mix(in srgb, var(--folder-accent) 62%, #ffffff);
+}
+
+.folder-name {
+    font-size: clamp(1.15rem, 0.48vw + 0.95rem, 1.52rem);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+}
+
+.folder-count {
+    font-size: clamp(0.98rem, 0.32vw + 0.88rem, 1.14rem);
+    font-weight: 600;
+    opacity: 0.64;
+    letter-spacing: 0.02em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .folder-card:hover .folder-stage {
+        transform: translateY(-5px);
+    }
+
+    .folder-card:hover .folder-shadow {
+        transform: scale(1.03);
+    }
+
+    .folder-card:hover .folder-front {
+        transform: translateY(10px) scaleY(0.86);
+        box-shadow: inset 0 0 0 1.5px rgba(190, 182, 173, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 -3px 5px rgba(110, 100, 90, 0.03), 0 13px 22px rgba(70, 60, 50, 0.12);
+    }
+
+    [data-scheme="dark"] .folder-card:hover .folder-front {
+        box-shadow: inset 0 0 0 1.5px rgba(200, 188, 174, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 5px rgba(0, 0, 0, 0.18), 0 13px 22px rgba(0, 0, 0, 0.42);
+    }
+
+    .folder-card:hover .folder-front::after {
+        left: 135%;
+    }
+
+    .folder-card:hover .folder-label {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 9px rgba(80, 65, 50, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 1.5px rgba(150, 140, 130, 0.12);
+    }
+
+    [data-scheme="dark"] .folder-card:hover .folder-label {
+        box-shadow: 0 4px 9px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .folder-card:hover .folder-photo {
+        box-shadow: 0 8px 16px rgba(70, 60, 50, 0.2), 0 0 0 1px rgba(160, 150, 140, 0.12);
+    }
+
+    [data-scheme="dark"] .folder-card:hover .folder-photo {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .folder-card:hover .folder-photo:nth-child(1) {
+        transform: translateX(-37%) rotate(-13deg) translateY(-28%);
+        transition-delay: 0.02s;
+    }
+
+    .folder-card:hover .folder-photo:nth-child(2) {
+        transform: translateX(0) rotate(-1deg) translateY(-46%);
+        transition-delay: 0.06s;
+    }
+
+    .folder-card:hover .folder-photo:nth-child(3) {
+        transform: translateX(37%) rotate(12deg) translateY(-32%);
+        transition-delay: 0.04s;
+    }
+
+    .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
+        transform: translateX(-30%) rotate(-12deg) translateY(-32%);
+    }
+
+    .folder-card:hover .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
+        transform: translateX(30%) rotate(11deg) translateY(-36%);
+        transition-delay: 0.05s;
+    }
+
+    .folder-card:hover .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
+        transform: translateX(0) rotate(-4deg) translateY(-38%);
     }
 }
-@keyframes fadeIn{
-	0% {opacity: 0;}
-   100% {opacity: 1;}
+
+.folder-card:focus-visible .folder-stage {
+    transform: translateY(-5px);
+}
+
+.folder-card:focus-visible .folder-front {
+    transform: translateY(10px) scaleY(0.86);
+}
+
+.folder-card:focus-visible .folder-photo:nth-child(1) {
+    transform: translateX(-37%) rotate(-13deg) translateY(-28%);
+}
+
+.folder-card:focus-visible .folder-photo:nth-child(2) {
+    transform: translateX(0) rotate(-1deg) translateY(-46%);
+}
+
+.folder-card:focus-visible .folder-photo:nth-child(3) {
+    transform: translateX(37%) rotate(12deg) translateY(-32%);
+}
+
+.folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(1) {
+    transform: translateX(-30%) rotate(-12deg) translateY(-32%);
+}
+
+.folder-card:focus-visible .folder-photos[data-count="2"] .folder-photo:nth-child(2) {
+    transform: translateX(30%) rotate(11deg) translateY(-36%);
+}
+
+.folder-card:focus-visible .folder-photos[data-count="1"] .folder-photo:nth-child(1) {
+    transform: translateX(0) rotate(-4deg) translateY(-38%);
+}
+
+ 
+.album-wall {
+    --wall-bg: #f4f3ef;
+    --wall-fg: #262624;
+    --wall-muted: #7c7a74;
+    --wall-panel: rgba(255, 255, 255, 0.72);
+    --wall-border: rgba(15, 23, 42, 0.08);
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background:
+        radial-gradient(900px 520px at 12% -4%, rgba(105, 245, 255, 0.14), transparent 62%),
+        radial-gradient(820px 520px at 88% 12%, rgba(184, 167, 255, 0.16), transparent 64%),
+        var(--wall-bg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.album-wall.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.3s ease, visibility 0s;
+}
+
+[data-scheme="dark"] .album-wall {
+    --wall-bg: #191b20;
+    --wall-fg: rgba(255, 255, 255, 0.9);
+    --wall-muted: rgba(255, 255, 255, 0.52);
+    --wall-panel: rgba(255, 255, 255, 0.08);
+    --wall-border: rgba(255, 255, 255, 0.12);
+}
+
+.wall-scroll {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateY(18px) scale(0.985);
+    transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.album-wall.is-open .wall-scroll {
+    transform: none;
+}
+
+.wall-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px clamp(16px, 4vw, 44px);
+    background: var(--wall-bg);
+    background: color-mix(in srgb, var(--wall-bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.wall-back,
+.wall-close {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--wall-border);
+    border-radius: 999px;
+    background: var(--wall-panel);
+    color: var(--wall-fg);
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px 14px;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    flex: none;
+}
+
+.wall-back svg,
+.wall-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+.wall-back:hover {
+    background: var(--card-background);
+    transform: translateX(-2px);
+}
+
+.wall-close {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.wall-close:hover {
+    background: var(--card-background);
+    transform: scale(1.06);
+}
+
+.wall-heading {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.wall-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 1.1vw + 1.4rem, 2.3rem);
+    font-weight: 600;
+    color: var(--wall-fg);
+    letter-spacing: 0.06em;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+
+.wall-title::before {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.35em;
+    border-radius: 3px;
+    background: var(--cat-color, #69f5ff);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.wall-count {
+    margin-top: 4px;
+    font-size: 1.2rem;
+    color: var(--wall-muted);
+    letter-spacing: 0.06em;
+}
+
+.wall-body {
+    padding: 14px clamp(16px, 5vw, 56px) 96px;
+}
+
+.polaroid-wall {
+    column-count: 4;
+    column-gap: 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 6px 20px;
+}
+
+.polaroid-wall.cols-3 {
+    column-count: 3;
+    max-width: 920px;
+}
+
+.polaroid-wall.cols-2 {
+    column-count: 2;
+    max-width: 680px;
+}
+
+.polaroid-wall.cols-1 {
+    column-count: 1;
+    max-width: 390px;
+}
+
+.album-wall.is-open .polaroid {
+    animation: polaroidIn 0.52s cubic-bezier(0.22, 0.9, 0.3, 1.05) backwards;
+    animation-delay: calc(var(--delay, 0ms) + 90ms);
+}
+
+.polaroid {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    margin: 0 0 32px;
+    padding: 10px 10px 12px;
+    border: 0;
+    border-radius: 2px;
+    background: #fffdf9;
+    color: #5d5b57;
+    font: inherit;
+    text-align: center;
+    cursor: zoom-in;
+    position: relative;
+    box-shadow: 0 12px 28px rgba(20, 20, 40, 0.16), 0 2px 6px rgba(20, 20, 40, 0.1);
+    transform: rotate(var(--tilt, 0deg)) translateY(var(--offset, 0px));
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+    transform: rotate(0deg) translateY(calc(var(--offset, 0px) - 6px)) scale(1.035);
+    box-shadow: 0 22px 44px rgba(20, 20, 40, 0.22), 0 4px 10px rgba(20, 20, 40, 0.12);
+    z-index: 2;
+    outline: none;
+}
+
+.polaroid:focus-visible {
+    box-shadow: 0 0 0 3px var(--accent-color), 0 22px 44px rgba(20, 20, 40, 0.22);
+}
+
+.polaroid-photo {
+    display: block;
+    background: #f1efea;
+    overflow: hidden;
+}
+
+.polaroid-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.polaroid-caption {
+    display: block;
+    margin-top: 9px;
+    padding: 0 2px;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: #66635e;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+ 
+.photo-viewer {
+    --viewer-photo-max: 58vh;
+    --viewer-pad: clamp(12px, 2vw, 20px);
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
+
+.photo-viewer.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.28s ease, visibility 0s;
+}
+
+.viewer-bg {
+    position: absolute;
+    inset: -48px;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.viewer-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(46px) saturate(1.08);
+    transform: scale(1.12);
+    opacity: 1;
+}
+
+.photo-viewer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(245, 244, 241, 0.56);
+}
+
+[data-scheme="dark"] .photo-viewer::before {
+    background: rgba(13, 15, 20, 0.64);
+}
+
+.viewer-top {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(14px, 3vw, 30px);
+    pointer-events: none;
+}
+
+.viewer-count {
+    color: #fff;
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(20, 20, 25, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.viewer-close,
+.viewer-nav {
+    pointer-events: auto;
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.84);
+    color: #222;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.viewer-close:hover,
+.viewer-nav:hover {
+    background: #fff;
+}
+
+[data-scheme="dark"] .viewer-close,
+[data-scheme="dark"] .viewer-nav {
+    background: rgba(32, 34, 42, 0.76);
+    color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+[data-scheme="dark"] .viewer-close:hover,
+[data-scheme="dark"] .viewer-nav:hover {
+    background: rgba(48, 51, 62, 0.92);
+}
+
+.viewer-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.viewer-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.viewer-close:hover {
+    transform: scale(1.06);
+}
+
+.viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    padding: 0;
+    z-index: 8;
+}
+
+.viewer-nav svg {
+    width: 20px;
+    height: 20px;
+}
+
+.viewer-nav:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+.viewer-nav[hidden] {
+    display: none;
+}
+
+.viewer-prev {
+    left: clamp(10px, 2.4vw, 32px);
+}
+
+.viewer-next {
+    right: clamp(10px, 2.4vw, 32px);
+}
+
+.viewer-card {
+    --ar: 1.25;
+    position: relative;
+    z-index: 5;
+    margin: 0;
+    width: min(88vw, 560px, calc(var(--viewer-photo-max) * var(--ar) + 2 * var(--viewer-pad)));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: var(--viewer-pad) var(--viewer-pad) clamp(16px, 2.2vw, 22px);
+    box-sizing: border-box;
+    background: #fffdfb;
+    border-radius: 2px;
+    box-shadow: 0 30px 80px rgba(10, 12, 20, 0.34), 0 6px 18px rgba(10, 12, 20, 0.16);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.photo-viewer.is-open .viewer-card {
+    animation: viewerCardIn 0.36s cubic-bezier(0.22, 0.9, 0.3, 1.05) backwards;
+}
+
+.viewer-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    background: #f1efea;
+}
+
+.viewer-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: var(--viewer-photo-max);
+    object-fit: contain;
+}
+
+.viewer-caption {
+    padding: 16px 2px 0;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+
+.viewer-title {
+    font-size: clamp(1.7rem, 1.1vw + 1.3rem, 2.1rem);
+    font-weight: 600;
+    color: #242323;
+    line-height: 1.35;
+    letter-spacing: 0.05em;
+}
+
+.viewer-date {
+    margin-top: 6px;
+    font-size: 1.2rem;
+    color: #8a8782;
+    letter-spacing: 0.09em;
+}
+
+.viewer-desc {
+    margin: 12px 0 0;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    color: #62605b;
+    letter-spacing: 0.03em;
+}
+
+.viewer-desc:empty {
+    display: none;
+}
+
+@keyframes folderIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes polaroidIn {
+    from {
+        opacity: 0;
+        transform: translateY(26px) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(var(--tilt, 0deg)) translateY(var(--offset, 0px));
+    }
+}
+
+@keyframes viewerCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+ 
+@media (max-width: 900px) {
+    .folder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 22px;
+    }
+
+    .folder-card {
+        padding-top: 52px;
+    }
+
+    .polaroid-wall {
+        column-count: 3;
+    }
+
+    .polaroid-wall.cols-2 {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 760px) {
+    .polaroid-wall,
+    .polaroid-wall.cols-3,
+    .polaroid-wall.cols-4 {
+        column-count: 2;
+        column-gap: 18px;
+        max-width: 620px;
+    }
+
+    .polaroid-wall.cols-1 {
+        column-count: 1;
+        max-width: 340px;
+    }
+
+    .polaroid {
+        margin-bottom: 24px;
+        padding: 7px 7px 9px;
+    }
+
+    .polaroid-caption {
+        font-size: 1.12rem;
+        margin-top: 7px;
+    }
+
+    .wall-body {
+        padding-top: 6px;
+    }
+
+    .viewer-close {
+        width: 36px;
+        height: 36px;
+    }
+
+    .photo-viewer {
+        --viewer-photo-max: 46vh;
+        --viewer-pad: clamp(10px, 3vw, 16px);
+    }
+
+    .viewer-nav {
+        top: auto;
+        bottom: max(18px, env(safe-area-inset-bottom));
+        transform: none;
+        width: 42px;
+        height: 42px;
+    }
+
+    .viewer-nav:hover {
+        transform: scale(1.06);
+    }
+
+    .viewer-prev {
+        left: calc(50% - 92px);
+    }
+
+    .viewer-next {
+        right: calc(50% - 92px);
+    }
+
+    .viewer-card {
+        margin-bottom: 54px;
+    }
+
+    .viewer-caption {
+        padding-top: 12px;
+    }
+
+    .viewer-desc {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 520px) {
+    .folder-grid {
+        gap: 14px 14px;
+    }
+
+    .folder-card {
+        padding-top: 44px;
+    }
+
+    .folder-photo {
+        padding: 3px 3px 9px;
+    }
+
+    .album-tip {
+        display: none;
+    }
+
+    .wall-back span {
+        display: none;
+    }
+
+    .wall-back {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
+
+    .wall-bar {
+        gap: 8px;
+        padding: 12px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder-card,
+    .folder-stage,
+    .folder-back,
+    .folder-front,
+    .folder-label,
+    .folder-photo,
+    .album-wall,
+    .wall-scroll,
+    .polaroid,
+    .polaroid-wall,
+    .photo-viewer,
+    .viewer-card,
+    .viewer-nav,
+    .viewer-close {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+    }
 }
 </style>
+
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-    const filterButtons = document.querySelectorAll('.filter-button');
-    const galleryPhotos = document.querySelectorAll('.gallery-photo');
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const category = button.getAttribute('data-category');
-            if (category === '-') {
-                
-                galleryPhotos.forEach(photo => photo.classList.remove('faded'));
-            } else {
-                
-                galleryPhotos.forEach(photo => {
-                    const imageName = photo.querySelector('.photo-img').getAttribute('alt');
-                    if (imageName.includes(category)) {
-                        photo.classList.remove('faded');
-                    } else {
-                        photo.classList.add('faded');
-                    }
-                });
-            }
-            
-            filterButtons.forEach(btn => btn.classList.remove('selected-button'));
-            button.classList.add('selected-button');
+(function () {
+    var docEl = document.documentElement;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var folders = Array.prototype.slice.call(document.querySelectorAll(".folder-card"));
+    var wall = document.getElementById("albumWall");
+    var walls = Array.prototype.slice.call(wall.querySelectorAll(".polaroid-wall"));
+    var wallScroll = wall.querySelector(".wall-scroll");
+    var wallTitle = document.getElementById("wallTitle");
+    var wallCount = document.getElementById("wallCount");
+    var wallBack = document.getElementById("wallBack");
+    var wallClose = document.getElementById("wallClose");
+
+    var viewer = document.getElementById("photoViewer");
+    var viewerBg = document.getElementById("viewerBg");
+    var viewerImg = document.getElementById("viewerImg");
+    var viewerTitle = document.getElementById("viewerTitle");
+    var viewerDate = document.getElementById("viewerDate");
+    var viewerDesc = document.getElementById("viewerDesc");
+    var viewerCount = document.getElementById("viewerCount");
+    var viewerCard = document.getElementById("viewerCard");
+    var viewerClose = document.getElementById("viewerClose");
+    var viewerPrev = document.getElementById("viewerPrev");
+    var viewerNext = document.getElementById("viewerNext");
+
+    var wallOpen = false;
+    var viewerOpen = false;
+    var activeWall = null;
+    var wallTrigger = null;
+    var viewerItems = [];
+    var viewerIndex = 0;
+    var viewerTrigger = null;
+
+    function syncScrollLock() {
+        docEl.classList.toggle("album-lock", wallOpen || viewerOpen);
+    }
+
+    function renderViewer() {
+        var item = viewerItems[viewerIndex];
+        if (!item) return;
+
+        viewerImg.src = item.full;
+        viewerImg.alt = item.title;
+        viewerBg.src = item.full;
+        viewerTitle.textContent = item.title;
+        viewerDate.textContent = item.date;
+        viewerDesc.textContent = item.category ? "来自「" + item.category + "」文件夹" : "";
+        viewerCount.textContent = (viewerIndex + 1) + " / " + viewerItems.length;
+
+        var w = parseFloat(item.w);
+        var h = parseFloat(item.h);
+        viewerCard.style.setProperty("--ar", w > 0 && h > 0 ? (w / h).toFixed(4) : "1.25");
+
+        var multiple = viewerItems.length > 1;
+        viewerPrev.hidden = !multiple;
+        viewerNext.hidden = !multiple;
+    }
+
+    function pulseViewer() {
+        if (reduceMotion) return;
+        if (viewerImg.animate) {
+            viewerImg.animate(
+                [{ opacity: 0.3 }, { opacity: 1 }],
+                { duration: 260, easing: "ease-out" }
+            );
+        }
+        if (viewerBg.animate) {
+            viewerBg.animate(
+                [{ opacity: 0.55 }, { opacity: 1 }],
+                { duration: 300, easing: "ease-out" }
+            );
+        }
+    }
+
+    function openViewer(items, index, trigger) {
+        viewerItems = items;
+        viewerIndex = index;
+        viewerTrigger = trigger;
+        renderViewer();
+        viewer.classList.add("is-open");
+        viewer.setAttribute("aria-hidden", "false");
+        viewerOpen = true;
+        syncScrollLock();
+        pulseViewer();
+        viewerClose.focus({ preventScroll: true });
+    }
+
+    function changeViewer(delta) {
+        if (!viewerOpen || viewerItems.length < 2) return;
+        viewerIndex = (viewerIndex + delta + viewerItems.length) % viewerItems.length;
+        renderViewer();
+        pulseViewer();
+        if (!reduceMotion && viewerCard.animate) {
+            viewerCard.animate(
+                [
+                    { transform: "translateX(" + (delta > 0 ? "16px" : "-16px") + ")" },
+                    { transform: "translateX(0)" }
+                ],
+                { duration: 280, easing: "cubic-bezier(0.22, 0.9, 0.3, 1)" }
+            );
+        }
+    }
+
+    function closeViewer() {
+        if (!viewerOpen) return;
+        viewer.classList.remove("is-open");
+        viewer.setAttribute("aria-hidden", "true");
+        viewerOpen = false;
+        syncScrollLock();
+        if (viewerTrigger && document.contains(viewerTrigger)) {
+            viewerTrigger.focus({ preventScroll: true });
+        }
+        viewerTrigger = null;
+    }
+
+    function openWall(category, trigger, color) {
+        var panel = walls.find(function (w) {
+            return w.dataset.wall === category;
+        });
+        if (!panel) return;
+
+        walls.forEach(function (w) {
+            w.hidden = w !== panel;
+        });
+
+        wallTitle.textContent = category;
+        wallTitle.style.setProperty("--cat-color", color || "#69f5ff");
+        wallCount.textContent = panel.querySelectorAll(".polaroid").length + " 张照片";
+        wall.classList.add("is-open");
+        wall.setAttribute("aria-hidden", "false");
+        wallOpen = true;
+        activeWall = panel;
+        wallTrigger = trigger;
+        wallScroll.scrollTop = 0;
+        syncScrollLock();
+        wallBack.focus({ preventScroll: true });
+    }
+
+    function closeWall() {
+        if (!wallOpen) return;
+        if (viewerOpen) closeViewer();
+        wall.classList.remove("is-open");
+        wall.setAttribute("aria-hidden", "true");
+        wallOpen = false;
+        syncScrollLock();
+        if (wallTrigger && document.contains(wallTrigger)) {
+            wallTrigger.focus({ preventScroll: true });
+        }
+        wallTrigger = null;
+        activeWall = null;
+    }
+
+    folders.forEach(function (card) {
+        card.addEventListener("click", function () {
+            openWall(card.dataset.category, card, card.dataset.color);
         });
     });
-});
+
+    wallBack.addEventListener("click", closeWall);
+    wallClose.addEventListener("click", closeWall);
+
+    wall.addEventListener("click", function (event) {
+        var polaroid = event.target.closest(".polaroid");
+        if (!polaroid || !activeWall) return;
+        var list = Array.prototype.slice.call(activeWall.querySelectorAll(".polaroid"));
+        var items = list.map(function (el) {
+            return {
+                full: el.dataset.full,
+                title: el.dataset.title,
+                date: el.dataset.date,
+                category: el.dataset.category,
+                w: el.dataset.w,
+                h: el.dataset.h
+            };
+        });
+        openViewer(items, list.indexOf(polaroid), polaroid);
+    });
+
+    viewerClose.addEventListener("click", closeViewer);
+    viewerPrev.addEventListener("click", function () { changeViewer(-1); });
+    viewerNext.addEventListener("click", function () { changeViewer(1); });
+
+    viewer.addEventListener("click", function (event) {
+        if (event.target === viewer) closeViewer();
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (viewerOpen) {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeViewer();
+            } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                changeViewer(-1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                changeViewer(1);
+            }
+        } else if (wallOpen && event.key === "Escape") {
+            event.preventDefault();
+            closeWall();
+        }
+    });
+
+    var touchStartX = null;
+    viewer.addEventListener("touchstart", function (event) {
+        if (viewerOpen && event.touches.length === 1) {
+            touchStartX = event.touches[0].clientX;
+        }
+    }, { passive: true });
+
+    viewer.addEventListener("touchend", function (event) {
+        if (touchStartX === null) return;
+        var dx = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 48) changeViewer(dx > 0 ? -1 : 1);
+    }, { passive: true });
+})();
 </script>
 
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+<script type="text/javascript" src="/ts/main.js" defer></script><script type="text/javascript" src="/ts/custom.js" defer></script>
 
 <style>
     #TableOfContents > ul ul,
@@ -1095,9 +3153,9 @@ class Cursor {
 
 <div id="particles-js"></div>
 
-<script src="https://yunmoxing.github.io/background/particles.min.js"></script>
+<script src="/background/particles.min.js"></script>
 <script>
-  particlesJS.load('particles-js', 'https:\/\/yunmoxing.github.io\/background\/particlesjs-config.json', function() {
+  particlesJS.load('particles-js', '\/background\/particlesjs-config.json', function() {
     console.log('particles.js loaded - callback');
   });
 </script>
@@ -1115,66 +3173,91 @@ class Cursor {
 </style>
 
 
-
-<script
-    src="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/js/nprogress.min.js"
-    integrity="sha384-bHDlAEUFxsRI7JfULv3DTpL2IXbbgn4JHQJibgo5iiXSK6Iu8muwqHANhun74Cqg"
-    crossorigin="anonymous"
-></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/css/nprogress.css"
-    integrity="sha384-KJyhr2syt5+4M9Pz5dipCvTrtvOmLk/olWVdfhAp858UCa64Ia5GFpTN7+G4BWpE"
-    crossorigin="anonymous"
-/>
 <style>
-     
-    #nprogress .bar {
-        height: 3px !important;
-        background: linear-gradient(
-            to right,
-            #e0f4fc 0%,
-            #7dd3fc 35%,
-            #0ea5e9 65%,
-            #0369a1 100%
-        ) !important;
-        box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35);
-    }
-    #nprogress .peg {
-        box-shadow: 0 0 10px #0ea5e9, 0 0 5px #0ea5e9 !important;
-    }
+  #page-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 10001;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  #page-progress.is-active {
+    opacity: 1;
+  }
+
+  #page-progress.is-done {
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+  }
+
+  #page-progress .bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      #e0f4fc 0%,
+      #7dd3fc 35%,
+      #0ea5e9 65%,
+      #0369a1 100%
+    );
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35), 0 0 10px #0ea5e9;
+    transition: width 0.2s ease;
+  }
 </style>
+<div id="page-progress" aria-hidden="true"><div class="bar"></div></div>
 <script>
-    NProgress.start();
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "interactive") NProgress.inc(0.8);
-        if (document.readyState === "complete") NProgress.done();
-    });
-</script>
+(function () {
+  var el = document.getElementById('page-progress');
+  if (!el) return;
+  var bar = el.querySelector('.bar');
+  var progress = 0;
+  var timer = null;
+  var finished = false;
 
+  function setProgress(value) {
+    progress = value;
+    bar.style.width = (value * 100) + '%';
+  }
 
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearInterval(timer);
+    setProgress(1);
+    el.classList.add('is-done');
+    setTimeout(function () {
+      el.style.display = 'none';
+    }, 500);
+  }
 
+  el.classList.add('is-active');
+  setProgress(0.08);
+  timer = setInterval(function () {
+    if (finished || progress >= 0.9) return;
+    setProgress(Math.min(progress + (0.9 - progress) * 0.12, 0.9));
+  }, 180);
 
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
-<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-<script>
-    function confetti() {
-        confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 }
-        });
+  document.addEventListener('readystatechange', function () {
+    if (document.readyState === 'interactive') {
+      setProgress(Math.max(progress, 0.72));
+    } else if (document.readyState === 'complete') {
+      finish();
     }
-    document.addEventListener('click', confetti);
+  });
+
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, { once: true });
+})();
 </script>
+
+
+
+
 
 
 
@@ -1207,7 +3290,6 @@ class Cursor {
         '成都 - 赵雷',
         '群青 - YOASOBI',
         '失眠飞行 - 接个吻，开一枪'
-
     ];
     let audios = [];
     songs.forEach(item => {
@@ -1215,7 +3297,7 @@ class Cursor {
         const songInfo = item.split(' - ');
         const songName = songInfo[0] || item;
         const artist = songInfo[1] || '未知艺术家';
-        
+
         audios.push({
             name: songName,
             artist: artist,
@@ -1224,12 +3306,12 @@ class Cursor {
             lrc: staticDir + item + '/lyric.lrc'
         });
     });
-    
+
     
     const ap = new APlayer({
         container: document.getElementById('aplayer'),
         fixed: true,
-        preload: 'metadata',
+        preload: 'none',
         lrcType: 3,
         audio: audios
     });
@@ -1642,16 +3724,18 @@ class Cursor {
 </style>
 <script>
     (function() {
-        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.4";
+        
+        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.5";
+        const live2dBase = '\/live2d\/';
 
         const config = {
             path: {
                 homePath: "/",
-                modelPath: "/live2d/Resources/",
+                modelPath: live2dBase + "Resources/",
                 cssPath: engineCdn + "/waifu.css",
                 tipsJsonPath: engineCdn + "/waifu-tips.json",
-                tipsJsPath: "/live2d/waifu-tips.js",
-                live2dCorePath: engineCdn + "/Core/live2dcubismcore.js",
+                tipsJsPath: engineCdn + "/waifu-tips.js",
+                live2dCorePath: engineCdn + "/Core/live2dcubismcore.min.js",
                 live2dSdkPath: engineCdn + "/live2d-sdk.js"
             },
             tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
@@ -1686,7 +3770,55 @@ class Cursor {
             });
         }
 
+        
+        const supportsGzipStream = typeof DecompressionStream === "function";
+        if (supportsGzipStream) {
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = function(input, init) {
+                const url = typeof input === "string" ? input : (input && input.url) || "";
+                if (url.endsWith(".moc3")) {
+                    return originalFetch(url + ".gz", init).then(function(response) {
+                        if (!response.ok || !response.body) {
+                            return originalFetch(input, init);
+                        }
+                        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+                        return new Response(stream, {
+                            status: 200,
+                            headers: { "Content-Type": "application/octet-stream" }
+                        });
+                    }).catch(function() {
+                        return originalFetch(input, init);
+                    });
+                }
+                return originalFetch(input, init);
+            };
+        }
+
+        
+        function preloadModelAssets() {
+            const modelHome = config.path.modelPath + "model/魔女/";
+            const mocUrl = modelHome + "魔女.moc3" + (supportsGzipStream ? ".gz" : "");
+            [
+                { href: config.path.modelPath + "model_list.json", as: "fetch" },
+                { href: modelHome + "魔女.model3.json", as: "fetch" },
+                { href: mocUrl, as: "fetch" },
+                { href: modelHome + "魔女.8192/texture_00.webp", as: "image" },
+                { href: modelHome + "魔女.8192/texture_01.webp", as: "image" }
+            ].forEach(function(item) {
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.as = item.as;
+                link.href = item.href;
+                if (item.as === "fetch" || item.as === "image") {
+                    link.crossOrigin = "anonymous";
+                }
+                document.head.appendChild(link);
+            });
+        }
+
         if (screen.width >= 768) {
+            preloadModelAssets();
+
             Promise.all([
                 loadExternalResource(config.path.cssPath, "css"),
                 loadExternalResource(config.path.live2dCorePath, "js"),
@@ -1738,41 +3870,50 @@ class Cursor {
 
 
 <script>
-window.initFlyingFish = function () {
-    const container = document.getElementById('jsi-flying-fish-container');
+(function () {
+    var container = document.getElementById('jsi-flying-fish-container');
     if (!container) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-     
-    const oldCanvas = container.querySelector('canvas');
-    if (oldCanvas) oldCanvas.remove();
+    var loading = false;
+    var loaded = false;
 
-     
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
-    script.onload = function () {
-        if (typeof RENDERER !== 'undefined') RENDERER.init();
-    };
-    document.head.appendChild(script);
-
-     
-    function checkBottom() {
-        const doc = document.documentElement;
-        const isBottom = (window.innerHeight + Math.ceil(window.pageYOffset))
-                         >= (doc.scrollHeight - 10);
-        document.body.classList.toggle('show-fish', isBottom);
+    function loadFish() {
+        if (loading || loaded) return;
+        loading = true;
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
+        script.onload = function () {
+            loaded = true;
+            if (typeof RENDERER !== 'undefined') RENDERER.init();
+        };
+        script.onerror = function () {
+            loading = false;
+        };
+        document.head.appendChild(script);
     }
 
-     
-    window.addEventListener('scroll', checkBottom);
-    checkBottom(); 
-};
+    function checkBottom() {
+        var doc = document.documentElement;
+        var isBottom = (window.innerHeight + Math.ceil(window.pageYOffset)) >= (doc.scrollHeight - 10);
+        document.body.classList.toggle('show-fish', isBottom);
+        if (isBottom) loadFish();
+    }
 
- 
-document.addEventListener('DOMContentLoaded', initFlyingFish);
+    function init() {
+        window.addEventListener('scroll', checkBottom, { passive: true });
+        window.addEventListener('resize', checkBottom, { passive: true });
+        checkBottom();
+    }
 
- 
-document.addEventListener('pjax:complete', initFlyingFish);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>
+
 
     </body>
 </html>

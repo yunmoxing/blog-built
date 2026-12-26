@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://yunmoxing.github.io/categories/%E6%B5%8B%E8%AF%95/'>
 
-<link rel="stylesheet" href="/scss/style.min.530ee039fd3634277c3ad3bf5ee6302153572dd94e7cdcee6f9a34a54c0f1214.css">
+<link rel="stylesheet" href="/scss/style.min.68ddb5c4e6c82d065344d26b10c4fc80dcf886ce4b237c31a2119866f5674130.css">
 <meta property='og:title' content="测试">
 <meta property='og:description' content="一些功能测试">
 <meta property='og:url' content='https://yunmoxing.github.io/categories/%E6%B5%8B%E8%AF%95/'>
@@ -16,300 +16,8 @@
 <meta name="twitter:description" content="一些功能测试"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://yunmoxing.github.io/categories/%E6%B5%8B%E8%AF%95/pexels-asadphoto.jpg' /><link rel="alternate" type="application/rss&#43;xml" href="https://yunmoxing.github.io/categories/%E6%B5%8B%E8%AF%95/index.xml">
     <link rel="shortcut icon" href="/favicon.ico" />
-
-
-<style>
-#cursor {
-    position: fixed;
-    width: 16px;
-    height: 16px;
-    background: #2ED8F1;
-    border-radius: 8px;
-    opacity: 0.25;
-    z-index: 10086;
-    pointer-events: none;
-    transition: 0.2s ease-in-out;
-    transition-property: background, opacity, transform;
-}
-
-#cursor.hidden {
-    opacity: 0;
-}
-
-#cursor.hover {
-    opacity: 0.1;
-    transform: scale(2.5);
-}
-
-#cursor.active {
-    opacity: 0.5;
-    transform: scale(0.5);
-}
-
- 
-.site-name a {
-    background: linear-gradient(90deg, #111111 0%, #4a4a4a 50%, #8a8a8a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: bold;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.site-name a:hover {
-    animation: gradientFlow 6s ease-in-out infinite;
-    transform: scale(1.05);
-    filter: brightness(1.2);
-}
-
- 
-[data-scheme="dark"] .site-name a {
-    background: linear-gradient(90deg, #f2f2f2 0%, #c8c8c8 55%, #9a9a9a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-</style>
-
-<script>
-var CURSOR;
-Math.lerp = (a, b, n) => (1 - n) * a + n * b;
-
-const getStyle = (el, attr) => {
-    try {
-        return window.getComputedStyle
-            ? window.getComputedStyle(el)[attr]
-            : el.currentStyle[attr];
-    } catch (e) {}
-    return "";
-};
-
-class Cursor {
-    constructor() {
-        this.pos = {curr: null, prev: null};
-        this.pt = [];
-        this.create();
-        this.init();
-        this.render();
-    }
-
-    move(left, top) {
-        this.cursor.style["left"] = `${left}px`;
-        this.cursor.style["top"] = `${top}px`;
-    }
-
-    create() {
-        if (!this.cursor) {
-            this.cursor = document.createElement("div");
-            this.cursor.id = "cursor";
-            this.cursor.classList.add("hidden");
-            document.body.append(this.cursor);
-        }
-
-        var el = document.getElementsByTagName('*');
-        for (let i = 0; i < el.length; i++)
-            if (getStyle(el[i], "cursor") == "pointer")
-                this.pt.push(el[i].outerHTML);
-
-        document.body.appendChild((this.scr = document.createElement("style")));
-        this.scr.innerHTML = `* {cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='8px' height='8px'><circle cx='4' cy='4' r='4' fill='%232ED8F1' opacity='.5'/></svg>") 4 4, auto !important}`;
-    }
-
-    refresh() {
-        this.scr.remove();
-        this.cursor.classList.remove("hover");
-        this.cursor.classList.remove("active");
-        this.pos = {curr: null, prev: null};
-        this.pt = [];
-        this.create();
-        this.init();
-        this.render();
-    }
-
-    init() {
-        document.onmouseover  = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.add("hover");
-        document.onmouseout   = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.remove("hover");
-        document.onmousemove  = e => {(this.pos.curr == null) && this.move(e.clientX - 8, e.clientY - 8); this.pos.curr = {x: e.clientX - 8, y: e.clientY - 8}; this.cursor.classList.remove("hidden");};
-        document.onmouseenter = e => this.cursor.classList.remove("hidden");
-        document.onmouseleave = e => this.cursor.classList.add("hidden");
-        document.onmousedown  = e => this.cursor.classList.add("active");
-        document.onmouseup    = e => this.cursor.classList.remove("active");
-    }
-
-    render() {
-        if (this.pos.prev) {
-            this.pos.prev.x = Math.lerp(this.pos.prev.x, this.pos.curr.x, 0.15);
-            this.pos.prev.y = Math.lerp(this.pos.prev.y, this.pos.curr.y, 0.15);
-            this.move(this.pos.prev.x, this.pos.prev.y);
-        } else {
-            this.pos.prev = this.pos.curr;
-        }
-        requestAnimationFrame(() => this.render());
-    }
-}
-
-(() => {
-    
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            CURSOR = new Cursor();
-        });
-    } else {
-        CURSOR = new Cursor();
-    }
-})();
-</script>
-
-
-
-
-
-<style>
- 
-#page-loader {
-    position: fixed;
-    inset: 0;
-    display: none;  
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    background: var(--body-background, #f5f5fa);
-}
-
- 
-@keyframes loaderFadeOut {
-    0% { opacity: 1; transform: scale(1); }
-    60% { opacity: 0.35; transform: scale(1.06); }
-    100% { opacity: 0; transform: scale(1.1); }
-}
-
-#page-loader.is-fading-out {
-    animation: loaderFadeOut 1200ms cubic-bezier(.22,.61,.36,1) forwards;
-    will-change: opacity, transform;
-}
-
- 
-#page-loader.is-fading-out .yin-yang {
-    opacity: 0.25;
-    transition: opacity 800ms ease;
-}
-
- 
-.yin-yang-loader {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 200px;
-}
-.yin-yang {
-     
-    --yin-size: 280px;  
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, white 50%, black 50%);
-    animation: rotate 4s linear infinite;
-    position: relative;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
-    transition: box-shadow 0.3s ease;
-}
-.yin-yang { width: var(--yin-size); height: var(--yin-size); }
-.yin-yang::before,
-.yin-yang::after {
-    content: "";
-    position: absolute;
-    width: calc(var(--yin-size) / 2);
-    height: calc(var(--yin-size) / 2);
-    border-radius: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.yin-yang::before {
-    top: 0;
-    background: black;
-}
-.yin-yang::after {
-    bottom: 0;
-    background: white;
-}
-.yin-yang:hover {
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
-}
-.dot {
-    position: absolute;
-    width: calc(var(--yin-size) * 0.15);
-    height: calc(var(--yin-size) * 0.15);
-    border-radius: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-    animation: pulse 4s ease-in-out infinite;
-}
-.dot.white { background: white; top: calc(var(--yin-size) * 0.25); }
-.dot.black { background: black; bottom: calc(var(--yin-size) * 0.25); }
-@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes pulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.1); } }
-
- 
-[data-scheme="dark"] #page-loader {
-    background: var(--body-background, #0f1115);
-}
-</style>
-
-<div id="page-loader" aria-hidden="true">
-    
-    <div class="yin-yang-loader">
-        <div class="yin-yang" role="status" aria-label="Loading">
-            <div class="dot white"></div>
-            <div class="dot black"></div>
-        </div>
-    </div>
-    
-</div>
-
-<script>
-
-(function initSessionLoadingOnce() {
-    try {
-        var hasVisited = sessionStorage.getItem('visited');
-        var loaderEl = document.getElementById('page-loader');
-        if (!loaderEl) return;
-
-        if (!hasVisited) {
-            
-            loaderEl.style.display = 'flex';
-
-            
-            var onFadeEnd = function() {
-                loaderEl.style.display = 'none';
-                loaderEl.removeEventListener('animationend', onFadeEnd);
-            };
-            var finish = function() {
-                if (!loaderEl) return;
-                loaderEl.addEventListener('animationend', onFadeEnd, { once: true });
-                loaderEl.classList.add('is-fading-out');
-                sessionStorage.setItem('visited', 'true');
-            };
-
-            if (document.readyState === 'complete') {
-                
-                finish();
-            } else {
-                window.addEventListener('load', finish, { once: true });
-            }
-        } else {
-            
-            loaderEl.style.display = 'none';
-        }
-    } catch (e) {
-        
-        var el = document.getElementById('page-loader');
-        if (el) el.style.display = 'none';
-    }
-})();
-</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
 <meta name="msvalidate.01" content="FAC513CEAE2D9EFA777C2EB1C88725ED">
 
@@ -383,7 +91,7 @@ class Cursor {
             
                 <li>
                     <a 
-                        href='https://bilibili.com/3537114014681514'
+                        href='https://space.bilibili.com/3537114014681514'
                         target="_blank"
                         title="Bilibili"
                         rel="me"
@@ -656,7 +364,7 @@ class Cursor {
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+<script type="text/javascript" src="/ts/main.js" defer></script><script type="text/javascript" src="/ts/custom.js" defer></script>
 
 <style>
     #TableOfContents > ul ul,
@@ -879,9 +587,9 @@ class Cursor {
 
 <div id="particles-js"></div>
 
-<script src="https://yunmoxing.github.io/background/particles.min.js"></script>
+<script src="/background/particles.min.js"></script>
 <script>
-  particlesJS.load('particles-js', 'https:\/\/yunmoxing.github.io\/background\/particlesjs-config.json', function() {
+  particlesJS.load('particles-js', '\/background\/particlesjs-config.json', function() {
     console.log('particles.js loaded - callback');
   });
 </script>
@@ -899,66 +607,91 @@ class Cursor {
 </style>
 
 
-
-<script
-    src="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/js/nprogress.min.js"
-    integrity="sha384-bHDlAEUFxsRI7JfULv3DTpL2IXbbgn4JHQJibgo5iiXSK6Iu8muwqHANhun74Cqg"
-    crossorigin="anonymous"
-></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/css/nprogress.css"
-    integrity="sha384-KJyhr2syt5+4M9Pz5dipCvTrtvOmLk/olWVdfhAp858UCa64Ia5GFpTN7+G4BWpE"
-    crossorigin="anonymous"
-/>
 <style>
-     
-    #nprogress .bar {
-        height: 3px !important;
-        background: linear-gradient(
-            to right,
-            #e0f4fc 0%,
-            #7dd3fc 35%,
-            #0ea5e9 65%,
-            #0369a1 100%
-        ) !important;
-        box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35);
-    }
-    #nprogress .peg {
-        box-shadow: 0 0 10px #0ea5e9, 0 0 5px #0ea5e9 !important;
-    }
+  #page-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 10001;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  #page-progress.is-active {
+    opacity: 1;
+  }
+
+  #page-progress.is-done {
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+  }
+
+  #page-progress .bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      #e0f4fc 0%,
+      #7dd3fc 35%,
+      #0ea5e9 65%,
+      #0369a1 100%
+    );
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35), 0 0 10px #0ea5e9;
+    transition: width 0.2s ease;
+  }
 </style>
+<div id="page-progress" aria-hidden="true"><div class="bar"></div></div>
 <script>
-    NProgress.start();
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "interactive") NProgress.inc(0.8);
-        if (document.readyState === "complete") NProgress.done();
-    });
-</script>
+(function () {
+  var el = document.getElementById('page-progress');
+  if (!el) return;
+  var bar = el.querySelector('.bar');
+  var progress = 0;
+  var timer = null;
+  var finished = false;
 
+  function setProgress(value) {
+    progress = value;
+    bar.style.width = (value * 100) + '%';
+  }
 
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearInterval(timer);
+    setProgress(1);
+    el.classList.add('is-done');
+    setTimeout(function () {
+      el.style.display = 'none';
+    }, 500);
+  }
 
+  el.classList.add('is-active');
+  setProgress(0.08);
+  timer = setInterval(function () {
+    if (finished || progress >= 0.9) return;
+    setProgress(Math.min(progress + (0.9 - progress) * 0.12, 0.9));
+  }, 180);
 
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
-<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-<script>
-    function confetti() {
-        confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 }
-        });
+  document.addEventListener('readystatechange', function () {
+    if (document.readyState === 'interactive') {
+      setProgress(Math.max(progress, 0.72));
+    } else if (document.readyState === 'complete') {
+      finish();
     }
-    document.addEventListener('click', confetti);
+  });
+
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, { once: true });
+})();
 </script>
+
+
+
+
 
 
 
@@ -991,7 +724,6 @@ class Cursor {
         '成都 - 赵雷',
         '群青 - YOASOBI',
         '失眠飞行 - 接个吻，开一枪'
-
     ];
     let audios = [];
     songs.forEach(item => {
@@ -999,7 +731,7 @@ class Cursor {
         const songInfo = item.split(' - ');
         const songName = songInfo[0] || item;
         const artist = songInfo[1] || '未知艺术家';
-        
+
         audios.push({
             name: songName,
             artist: artist,
@@ -1008,12 +740,12 @@ class Cursor {
             lrc: staticDir + item + '/lyric.lrc'
         });
     });
-    
+
     
     const ap = new APlayer({
         container: document.getElementById('aplayer'),
         fixed: true,
-        preload: 'metadata',
+        preload: 'none',
         lrcType: 3,
         audio: audios
     });
@@ -1426,16 +1158,18 @@ class Cursor {
 </style>
 <script>
     (function() {
-        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.4";
+        
+        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.5";
+        const live2dBase = '\/live2d\/';
 
         const config = {
             path: {
                 homePath: "/",
-                modelPath: "/live2d/Resources/",
+                modelPath: live2dBase + "Resources/",
                 cssPath: engineCdn + "/waifu.css",
                 tipsJsonPath: engineCdn + "/waifu-tips.json",
-                tipsJsPath: "/live2d/waifu-tips.js",
-                live2dCorePath: engineCdn + "/Core/live2dcubismcore.js",
+                tipsJsPath: engineCdn + "/waifu-tips.js",
+                live2dCorePath: engineCdn + "/Core/live2dcubismcore.min.js",
                 live2dSdkPath: engineCdn + "/live2d-sdk.js"
             },
             tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
@@ -1470,7 +1204,55 @@ class Cursor {
             });
         }
 
+        
+        const supportsGzipStream = typeof DecompressionStream === "function";
+        if (supportsGzipStream) {
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = function(input, init) {
+                const url = typeof input === "string" ? input : (input && input.url) || "";
+                if (url.endsWith(".moc3")) {
+                    return originalFetch(url + ".gz", init).then(function(response) {
+                        if (!response.ok || !response.body) {
+                            return originalFetch(input, init);
+                        }
+                        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+                        return new Response(stream, {
+                            status: 200,
+                            headers: { "Content-Type": "application/octet-stream" }
+                        });
+                    }).catch(function() {
+                        return originalFetch(input, init);
+                    });
+                }
+                return originalFetch(input, init);
+            };
+        }
+
+        
+        function preloadModelAssets() {
+            const modelHome = config.path.modelPath + "model/魔女/";
+            const mocUrl = modelHome + "魔女.moc3" + (supportsGzipStream ? ".gz" : "");
+            [
+                { href: config.path.modelPath + "model_list.json", as: "fetch" },
+                { href: modelHome + "魔女.model3.json", as: "fetch" },
+                { href: mocUrl, as: "fetch" },
+                { href: modelHome + "魔女.8192/texture_00.webp", as: "image" },
+                { href: modelHome + "魔女.8192/texture_01.webp", as: "image" }
+            ].forEach(function(item) {
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.as = item.as;
+                link.href = item.href;
+                if (item.as === "fetch" || item.as === "image") {
+                    link.crossOrigin = "anonymous";
+                }
+                document.head.appendChild(link);
+            });
+        }
+
         if (screen.width >= 768) {
+            preloadModelAssets();
+
             Promise.all([
                 loadExternalResource(config.path.cssPath, "css"),
                 loadExternalResource(config.path.live2dCorePath, "js"),
@@ -1522,41 +1304,50 @@ class Cursor {
 
 
 <script>
-window.initFlyingFish = function () {
-    const container = document.getElementById('jsi-flying-fish-container');
+(function () {
+    var container = document.getElementById('jsi-flying-fish-container');
     if (!container) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-     
-    const oldCanvas = container.querySelector('canvas');
-    if (oldCanvas) oldCanvas.remove();
+    var loading = false;
+    var loaded = false;
 
-     
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
-    script.onload = function () {
-        if (typeof RENDERER !== 'undefined') RENDERER.init();
-    };
-    document.head.appendChild(script);
-
-     
-    function checkBottom() {
-        const doc = document.documentElement;
-        const isBottom = (window.innerHeight + Math.ceil(window.pageYOffset))
-                         >= (doc.scrollHeight - 10);
-        document.body.classList.toggle('show-fish', isBottom);
+    function loadFish() {
+        if (loading || loaded) return;
+        loading = true;
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
+        script.onload = function () {
+            loaded = true;
+            if (typeof RENDERER !== 'undefined') RENDERER.init();
+        };
+        script.onerror = function () {
+            loading = false;
+        };
+        document.head.appendChild(script);
     }
 
-     
-    window.addEventListener('scroll', checkBottom);
-    checkBottom(); 
-};
+    function checkBottom() {
+        var doc = document.documentElement;
+        var isBottom = (window.innerHeight + Math.ceil(window.pageYOffset)) >= (doc.scrollHeight - 10);
+        document.body.classList.toggle('show-fish', isBottom);
+        if (isBottom) loadFish();
+    }
 
- 
-document.addEventListener('DOMContentLoaded', initFlyingFish);
+    function init() {
+        window.addEventListener('scroll', checkBottom, { passive: true });
+        window.addEventListener('resize', checkBottom, { passive: true });
+        checkBottom();
+    }
 
- 
-document.addEventListener('pjax:complete', initFlyingFish);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>
+
 
     </body>
 </html>

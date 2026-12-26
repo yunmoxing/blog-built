@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://yunmoxing.github.io/archives/'>
 
-<link rel="stylesheet" href="/scss/style.min.530ee039fd3634277c3ad3bf5ee6302153572dd94e7cdcee6f9a34a54c0f1214.css">
+<link rel="stylesheet" href="/scss/style.min.68ddb5c4e6c82d065344d26b10c4fc80dcf886ce4b237c31a2119866f5674130.css">
 <meta property='og:title' content="归档&分类|Archives">
 <meta property='og:description' content="">
 <meta property='og:url' content='https://yunmoxing.github.io/archives/'>
@@ -15,300 +15,8 @@
 <meta name="twitter:title" content="归档&分类|Archives">
 <meta name="twitter:description" content="">
     <link rel="shortcut icon" href="/favicon.ico" />
-
-
-<style>
-#cursor {
-    position: fixed;
-    width: 16px;
-    height: 16px;
-    background: #2ED8F1;
-    border-radius: 8px;
-    opacity: 0.25;
-    z-index: 10086;
-    pointer-events: none;
-    transition: 0.2s ease-in-out;
-    transition-property: background, opacity, transform;
-}
-
-#cursor.hidden {
-    opacity: 0;
-}
-
-#cursor.hover {
-    opacity: 0.1;
-    transform: scale(2.5);
-}
-
-#cursor.active {
-    opacity: 0.5;
-    transform: scale(0.5);
-}
-
- 
-.site-name a {
-    background: linear-gradient(90deg, #111111 0%, #4a4a4a 50%, #8a8a8a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: bold;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.site-name a:hover {
-    animation: gradientFlow 6s ease-in-out infinite;
-    transform: scale(1.05);
-    filter: brightness(1.2);
-}
-
- 
-[data-scheme="dark"] .site-name a {
-    background: linear-gradient(90deg, #f2f2f2 0%, #c8c8c8 55%, #9a9a9a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-</style>
-
-<script>
-var CURSOR;
-Math.lerp = (a, b, n) => (1 - n) * a + n * b;
-
-const getStyle = (el, attr) => {
-    try {
-        return window.getComputedStyle
-            ? window.getComputedStyle(el)[attr]
-            : el.currentStyle[attr];
-    } catch (e) {}
-    return "";
-};
-
-class Cursor {
-    constructor() {
-        this.pos = {curr: null, prev: null};
-        this.pt = [];
-        this.create();
-        this.init();
-        this.render();
-    }
-
-    move(left, top) {
-        this.cursor.style["left"] = `${left}px`;
-        this.cursor.style["top"] = `${top}px`;
-    }
-
-    create() {
-        if (!this.cursor) {
-            this.cursor = document.createElement("div");
-            this.cursor.id = "cursor";
-            this.cursor.classList.add("hidden");
-            document.body.append(this.cursor);
-        }
-
-        var el = document.getElementsByTagName('*');
-        for (let i = 0; i < el.length; i++)
-            if (getStyle(el[i], "cursor") == "pointer")
-                this.pt.push(el[i].outerHTML);
-
-        document.body.appendChild((this.scr = document.createElement("style")));
-        this.scr.innerHTML = `* {cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='8px' height='8px'><circle cx='4' cy='4' r='4' fill='%232ED8F1' opacity='.5'/></svg>") 4 4, auto !important}`;
-    }
-
-    refresh() {
-        this.scr.remove();
-        this.cursor.classList.remove("hover");
-        this.cursor.classList.remove("active");
-        this.pos = {curr: null, prev: null};
-        this.pt = [];
-        this.create();
-        this.init();
-        this.render();
-    }
-
-    init() {
-        document.onmouseover  = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.add("hover");
-        document.onmouseout   = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.remove("hover");
-        document.onmousemove  = e => {(this.pos.curr == null) && this.move(e.clientX - 8, e.clientY - 8); this.pos.curr = {x: e.clientX - 8, y: e.clientY - 8}; this.cursor.classList.remove("hidden");};
-        document.onmouseenter = e => this.cursor.classList.remove("hidden");
-        document.onmouseleave = e => this.cursor.classList.add("hidden");
-        document.onmousedown  = e => this.cursor.classList.add("active");
-        document.onmouseup    = e => this.cursor.classList.remove("active");
-    }
-
-    render() {
-        if (this.pos.prev) {
-            this.pos.prev.x = Math.lerp(this.pos.prev.x, this.pos.curr.x, 0.15);
-            this.pos.prev.y = Math.lerp(this.pos.prev.y, this.pos.curr.y, 0.15);
-            this.move(this.pos.prev.x, this.pos.prev.y);
-        } else {
-            this.pos.prev = this.pos.curr;
-        }
-        requestAnimationFrame(() => this.render());
-    }
-}
-
-(() => {
-    
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            CURSOR = new Cursor();
-        });
-    } else {
-        CURSOR = new Cursor();
-    }
-})();
-</script>
-
-
-
-
-
-<style>
- 
-#page-loader {
-    position: fixed;
-    inset: 0;
-    display: none;  
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    background: var(--body-background, #f5f5fa);
-}
-
- 
-@keyframes loaderFadeOut {
-    0% { opacity: 1; transform: scale(1); }
-    60% { opacity: 0.35; transform: scale(1.06); }
-    100% { opacity: 0; transform: scale(1.1); }
-}
-
-#page-loader.is-fading-out {
-    animation: loaderFadeOut 1200ms cubic-bezier(.22,.61,.36,1) forwards;
-    will-change: opacity, transform;
-}
-
- 
-#page-loader.is-fading-out .yin-yang {
-    opacity: 0.25;
-    transition: opacity 800ms ease;
-}
-
- 
-.yin-yang-loader {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 200px;
-}
-.yin-yang {
-     
-    --yin-size: 280px;  
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, white 50%, black 50%);
-    animation: rotate 4s linear infinite;
-    position: relative;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
-    transition: box-shadow 0.3s ease;
-}
-.yin-yang { width: var(--yin-size); height: var(--yin-size); }
-.yin-yang::before,
-.yin-yang::after {
-    content: "";
-    position: absolute;
-    width: calc(var(--yin-size) / 2);
-    height: calc(var(--yin-size) / 2);
-    border-radius: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.yin-yang::before {
-    top: 0;
-    background: black;
-}
-.yin-yang::after {
-    bottom: 0;
-    background: white;
-}
-.yin-yang:hover {
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
-}
-.dot {
-    position: absolute;
-    width: calc(var(--yin-size) * 0.15);
-    height: calc(var(--yin-size) * 0.15);
-    border-radius: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-    animation: pulse 4s ease-in-out infinite;
-}
-.dot.white { background: white; top: calc(var(--yin-size) * 0.25); }
-.dot.black { background: black; bottom: calc(var(--yin-size) * 0.25); }
-@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes pulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.1); } }
-
- 
-[data-scheme="dark"] #page-loader {
-    background: var(--body-background, #0f1115);
-}
-</style>
-
-<div id="page-loader" aria-hidden="true">
-    
-    <div class="yin-yang-loader">
-        <div class="yin-yang" role="status" aria-label="Loading">
-            <div class="dot white"></div>
-            <div class="dot black"></div>
-        </div>
-    </div>
-    
-</div>
-
-<script>
-
-(function initSessionLoadingOnce() {
-    try {
-        var hasVisited = sessionStorage.getItem('visited');
-        var loaderEl = document.getElementById('page-loader');
-        if (!loaderEl) return;
-
-        if (!hasVisited) {
-            
-            loaderEl.style.display = 'flex';
-
-            
-            var onFadeEnd = function() {
-                loaderEl.style.display = 'none';
-                loaderEl.removeEventListener('animationend', onFadeEnd);
-            };
-            var finish = function() {
-                if (!loaderEl) return;
-                loaderEl.addEventListener('animationend', onFadeEnd, { once: true });
-                loaderEl.classList.add('is-fading-out');
-                sessionStorage.setItem('visited', 'true');
-            };
-
-            if (document.readyState === 'complete') {
-                
-                finish();
-            } else {
-                window.addEventListener('load', finish, { once: true });
-            }
-        } else {
-            
-            loaderEl.style.display = 'none';
-        }
-    } catch (e) {
-        
-        var el = document.getElementById('page-loader');
-        if (el) el.style.display = 'none';
-    }
-})();
-</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
 <meta name="msvalidate.01" content="FAC513CEAE2D9EFA777C2EB1C88725ED">
 
@@ -382,7 +90,7 @@ class Cursor {
             
                 <li>
                     <a 
-                        href='https://bilibili.com/3537114014681514'
+                        href='https://space.bilibili.com/3537114014681514'
                         target="_blank"
                         title="Bilibili"
                         rel="me"
@@ -595,14 +303,35 @@ class Cursor {
     <header>
         <h2 class="section-title">分类</h2>
         <div class="subsection-list">
+            <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+        <path id="archive-index-0" fill-rule="evenodd" d="M302 669Q351 669 384 628Q450 549 450 354Q450 161 376 99Q349 76 318 76Q257 76 204 158.5Q151 241 151 376Q151 513 179 584Q212 669 302 669ZM119 636Q67 542 67 399Q67 257 106 152Q123 107 141 81Q159 55 173 55Q187 55 194 64Q248 1 318 1Q387 1 437 50Q534 144 534 366Q534 522 477 629Q414 744 296 744Q178 744 119 636Z"/>
+        <path id="archive-index-1" d="M335 737Q315 737 293 728.5Q271 720 271 703L273 615L273 124Q245 141 186 154Q183 155 172 155Q160 155 143.5 146Q127 137 127 125Q127 113 142 107Q236 70 278 22Q294 4 309 4Q323 4 343.5 17.5Q364 31 364 47Q364 61 361 79.5Q358 98 358 120Q358 609 360 721Q360 737 335 737Z"/>
+        <path id="archive-index-2" d="M104 730Q78 730 64.5 712Q51 694 51 680Q51 666 56.5 657Q62 648 68 641.5Q74 635 78 629Q107 578 169.5 508.5Q232 439 305.5 378.5Q379 318 411.5 269Q444 220 444 175Q444 131 416 104Q388 77 329 77Q213 77 177 171Q165 201 135 201Q119 201 105.5 181.5Q92 162 92 149Q92 137 106.5 113Q121 89 150 64Q222 1 322 1Q422 1 476 48.5Q530 96 530 168Q530 239 485.5 302Q441 365 366 428Q219 547 156 649Q195 645 294 645L440 646L505 645Q521 645 533 665Q545 685 545 704Q545 727 524 727Q514 727 476.5 723Q439 719 245 719Q165 719 104 730Z"/>
+        <path id="archive-index-3" d="M285 744Q205 744 155 723Q105 702 63 661Q53 651 53 633Q53 616 65 596.5Q77 577 89 577Q99 577 107 585Q139 624 177.5 646.5Q216 669 278 669Q339 669 380.5 646Q422 623 441 585Q460 547 460 503Q460 445 419.5 409.5Q379 374 315 374Q279 374 234 383Q216 383 204.5 365Q193 347 193 330Q193 310 210 309Q341 296 401 235Q429 206 429 169Q429 75 318 75Q228 75 155 154Q144 169 129 169Q125 169 107 157Q89 145 89 124Q89 103 102 93Q189 1 316 1Q403 1 457 43.5Q511 86 511 156Q511 292 413 322Q421 322 459 344.5Q497 367 520 407Q543 447 543 507Q543 566 514 621.5Q485 677 425.5 710.5Q366 744 285 744Z"/>
+        <path id="archive-index-4" d="M433 737Q413 737 391.5 728.5Q370 720 370 703Q372 633 372 569Q124 582 113.5 585Q103 588 92 588Q79 588 62 572Q45 556 45 538Q45 522 53.5 509.5Q62 497 71.5 485.5Q81 474 88 465Q275 170 305 114Q335 58 353 14Q358 3 370 3Q380 3 394 13Q426 37 426 63Q426 69 404 103Q220 401 147 507L372 497Q372 302 369 195Q369 179 394 179Q413 179 434 187.5Q455 196 455 213Q453 302 453 494L506 490Q528 487 540 487Q555 487 565.5 508Q576 529 576 545Q576 567 559 567L466 565L453 566Q453 640 457 721Q457 737 433 737Z"/>
+        <path id="archive-index-5" d="M291 745Q155 745 68 650Q59 641 59 622Q59 604 71 583.5Q83 563 96 563Q108 563 114 573Q179 667 279 669Q342 669 382 645.5Q422 622 442 582.5Q462 543 462 497Q462 424 419 384.5Q376 345 311 344Q248 344 212 366Q176 388 142 418Q137 423 126 423Q114 423 99.5 407Q85 391 85 375Q85 361 96 323L134 83Q136 72 136 41Q136 22 160 22Q178 22 200 33Q462 14 475 12Q491 12 501.5 31.5Q512 51 512 68Q512 89 496.5 89.5Q481 90 459 90L208 109L174 313Q225 272 313 272Q378 272 429 299Q480 326 511.5 375.5Q543 425 543 493Q543 561 515.5 618Q488 675 429.5 710Q371 745 291 745Z"/>
+        <path id="archive-index-6" fill-rule="evenodd" d="M303 670Q381 670 422.5 621Q464 572 464 496Q464 457 446 423.5Q428 390 395 370Q362 350 312 350Q261 350 221.5 373.5Q182 397 161 436Q140 475 140 523Q140 587 182 628.5Q224 670 303 670ZM57 521Q57 458 82 387.5Q107 317 156.5 232.5Q206 148 243.5 91.5Q281 35 284 27.5Q287 20 291 14Q298 0 326 0Q350 0 366 8Q382 16 382 31Q382 44 370 56Q255 188 192 313Q232 278 320 278Q382 278 433.5 305.5Q485 333 516 382Q547 431 547 495Q547 559 520 616.5Q493 674 438.5 708.5Q384 743 306 743Q228 743 173 714Q118 685 87.5 635Q57 585 57 521Z"/>
+        <path id="archive-index-7" d="M221 737Q188 737 180 724Q172 711 172 697Q172 685 249 496Q326 307 432 92Q154 116 145 118Q136 120 122 120Q105 120 93 105Q81 90 76 74Q71 58 71 55Q71 40 83 40L119 42Q450 18 461 15Q472 12 484 12Q501 13 518.5 29.5Q536 46 536 64Q532 79 520.5 97Q509 115 485 163Q318 503 260 716Q256 737 221 737Z"/>
+        <path id="archive-index-8" fill-rule="evenodd" d="M281 668Q360 668 405.5 635Q451 602 451 547Q451 492 432 462Q413 432 375 410.5Q337 389 284 367Q213 417 173.5 456.5Q134 496 134 544Q134 575 149 604Q184 668 281 668ZM277 285Q365 229 419 186Q457 167 457 163Q457 162 455 162Q442 162 431 145Q387 73 303 73Q241 73 204 104Q167 135 167 172Q167 210 194 234.5Q221 259 277 285ZM281 743Q212 743 160 717.5Q108 692 79.5 647Q51 602 51 547Q51 435 210 331Q85 264 85 177Q85 129 112 89.5Q139 50 188 26Q237 2 294 2Q350 2 387 17Q424 32 449 53.5Q474 75 486.5 94Q499 113 499 122Q499 124 500 124Q502 124 509 111Q509 114 518 114Q540 114 540 136Q540 168 399 280Q366 306 350 317Q535 388 535 544Q535 633 467 688Q399 743 281 743Z"/>
+        <path id="archive-index-9" fill-rule="evenodd" d="M227 389Q310 389 370 325Q411 281 436 216Q453 173 453 159Q435 159 429 144.5Q423 130 409 114Q377 76 318 76Q243 76 188.5 141Q134 206 134 267Q134 389 227 389ZM379 739Q345 739 345 711Q345 700 396 458Q410 390 410 383L409 386Q389 411 335.5 438.5Q282 466 232 466Q180 466 140.5 443.5Q101 421 77 379Q53 337 53 281Q53 174 130.5 88Q208 2 313 2Q397 2 450 52Q471 72 472 74Q473 68 475 49.5Q477 31 497 31Q521 33 539 48Q557 63 557 77Q522 167 458 543Q440 652 433 712Q430 737 379 739Z"/>
+    </defs>
+</svg>
+
             <div class="article-list--tile">
                 
                 
                     
                     
+                    
                     <article class="archive-category-swatch" style="--category-swatch: #ef8b93;">
                         <a href="/categories/%E6%95%99%E7%A8%8B%E5%88%86%E4%BA%AB/">
-                            <span class="archive-category-swatch__index" aria-hidden="true">01</span>
+                            <span class="archive-category-swatch__index" aria-hidden="true">
+                                <svg viewBox="0 0 1080 760" focusable="false">
+                                    <use href="#archive-index-0" x="0"></use>
+                                    <use href="#archive-index-1" x="560"></use>
+                                </svg>
+                            </span>
                             <div class="archive-category-swatch__body">
                                 <h2 class="article-title">教程&amp;分享</h2>
                                 
@@ -615,9 +344,15 @@ class Cursor {
                 
                     
                     
+                    
                     <article class="archive-category-swatch" style="--category-swatch: #efc07a;">
                         <a href="/categories/%E5%85%B4%E8%B6%A3%E7%88%B1%E5%A5%BD/">
-                            <span class="archive-category-swatch__index" aria-hidden="true">02</span>
+                            <span class="archive-category-swatch__index" aria-hidden="true">
+                                <svg viewBox="0 0 1080 760" focusable="false">
+                                    <use href="#archive-index-0" x="0"></use>
+                                    <use href="#archive-index-2" x="560"></use>
+                                </svg>
+                            </span>
                             <div class="archive-category-swatch__body">
                                 <h2 class="article-title">兴趣爱好</h2>
                                 
@@ -630,9 +365,15 @@ class Cursor {
                 
                     
                     
+                    
                     <article class="archive-category-swatch" style="--category-swatch: #8eb4ef;">
                         <a href="/categories/%E9%97%B2%E8%A8%80%E7%A2%8E%E8%AF%AD/">
-                            <span class="archive-category-swatch__index" aria-hidden="true">03</span>
+                            <span class="archive-category-swatch__index" aria-hidden="true">
+                                <svg viewBox="0 0 1080 760" focusable="false">
+                                    <use href="#archive-index-0" x="0"></use>
+                                    <use href="#archive-index-3" x="560"></use>
+                                </svg>
+                            </span>
                             <div class="archive-category-swatch__body">
                                 <h2 class="article-title">闲言碎语</h2>
                                 
@@ -645,9 +386,15 @@ class Cursor {
                 
                     
                     
+                    
                     <article class="archive-category-swatch" style="--category-swatch: #7dcea6;">
                         <a href="/categories/%E6%B5%8B%E8%AF%95/">
-                            <span class="archive-category-swatch__index" aria-hidden="true">04</span>
+                            <span class="archive-category-swatch__index" aria-hidden="true">
+                                <svg viewBox="0 0 1080 760" focusable="false">
+                                    <use href="#archive-index-0" x="0"></use>
+                                    <use href="#archive-index-4" x="560"></use>
+                                </svg>
+                            </span>
                             <div class="archive-category-swatch__body">
                                 <h2 class="article-title">测试</h2>
                                 
@@ -854,7 +601,7 @@ class Cursor {
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+<script type="text/javascript" src="/ts/main.js" defer></script><script type="text/javascript" src="/ts/custom.js" defer></script>
 
 <style>
     #TableOfContents > ul ul,
@@ -1077,9 +824,9 @@ class Cursor {
 
 <div id="particles-js"></div>
 
-<script src="https://yunmoxing.github.io/background/particles.min.js"></script>
+<script src="/background/particles.min.js"></script>
 <script>
-  particlesJS.load('particles-js', 'https:\/\/yunmoxing.github.io\/background\/particlesjs-config.json', function() {
+  particlesJS.load('particles-js', '\/background\/particlesjs-config.json', function() {
     console.log('particles.js loaded - callback');
   });
 </script>
@@ -1097,66 +844,91 @@ class Cursor {
 </style>
 
 
-
-<script
-    src="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/js/nprogress.min.js"
-    integrity="sha384-bHDlAEUFxsRI7JfULv3DTpL2IXbbgn4JHQJibgo5iiXSK6Iu8muwqHANhun74Cqg"
-    crossorigin="anonymous"
-></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/css/nprogress.css"
-    integrity="sha384-KJyhr2syt5+4M9Pz5dipCvTrtvOmLk/olWVdfhAp858UCa64Ia5GFpTN7+G4BWpE"
-    crossorigin="anonymous"
-/>
 <style>
-     
-    #nprogress .bar {
-        height: 3px !important;
-        background: linear-gradient(
-            to right,
-            #e0f4fc 0%,
-            #7dd3fc 35%,
-            #0ea5e9 65%,
-            #0369a1 100%
-        ) !important;
-        box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35);
-    }
-    #nprogress .peg {
-        box-shadow: 0 0 10px #0ea5e9, 0 0 5px #0ea5e9 !important;
-    }
+  #page-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 10001;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  #page-progress.is-active {
+    opacity: 1;
+  }
+
+  #page-progress.is-done {
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+  }
+
+  #page-progress .bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      #e0f4fc 0%,
+      #7dd3fc 35%,
+      #0ea5e9 65%,
+      #0369a1 100%
+    );
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35), 0 0 10px #0ea5e9;
+    transition: width 0.2s ease;
+  }
 </style>
+<div id="page-progress" aria-hidden="true"><div class="bar"></div></div>
 <script>
-    NProgress.start();
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "interactive") NProgress.inc(0.8);
-        if (document.readyState === "complete") NProgress.done();
-    });
-</script>
+(function () {
+  var el = document.getElementById('page-progress');
+  if (!el) return;
+  var bar = el.querySelector('.bar');
+  var progress = 0;
+  var timer = null;
+  var finished = false;
 
+  function setProgress(value) {
+    progress = value;
+    bar.style.width = (value * 100) + '%';
+  }
 
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearInterval(timer);
+    setProgress(1);
+    el.classList.add('is-done');
+    setTimeout(function () {
+      el.style.display = 'none';
+    }, 500);
+  }
 
+  el.classList.add('is-active');
+  setProgress(0.08);
+  timer = setInterval(function () {
+    if (finished || progress >= 0.9) return;
+    setProgress(Math.min(progress + (0.9 - progress) * 0.12, 0.9));
+  }, 180);
 
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
-<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-<script>
-    function confetti() {
-        confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 }
-        });
+  document.addEventListener('readystatechange', function () {
+    if (document.readyState === 'interactive') {
+      setProgress(Math.max(progress, 0.72));
+    } else if (document.readyState === 'complete') {
+      finish();
     }
-    document.addEventListener('click', confetti);
+  });
+
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, { once: true });
+})();
 </script>
+
+
+
+
 
 
 
@@ -1189,7 +961,6 @@ class Cursor {
         '成都 - 赵雷',
         '群青 - YOASOBI',
         '失眠飞行 - 接个吻，开一枪'
-
     ];
     let audios = [];
     songs.forEach(item => {
@@ -1197,7 +968,7 @@ class Cursor {
         const songInfo = item.split(' - ');
         const songName = songInfo[0] || item;
         const artist = songInfo[1] || '未知艺术家';
-        
+
         audios.push({
             name: songName,
             artist: artist,
@@ -1206,12 +977,12 @@ class Cursor {
             lrc: staticDir + item + '/lyric.lrc'
         });
     });
-    
+
     
     const ap = new APlayer({
         container: document.getElementById('aplayer'),
         fixed: true,
-        preload: 'metadata',
+        preload: 'none',
         lrcType: 3,
         audio: audios
     });
@@ -1624,16 +1395,18 @@ class Cursor {
 </style>
 <script>
     (function() {
-        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.4";
+        
+        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.5";
+        const live2dBase = '\/live2d\/';
 
         const config = {
             path: {
                 homePath: "/",
-                modelPath: "/live2d/Resources/",
+                modelPath: live2dBase + "Resources/",
                 cssPath: engineCdn + "/waifu.css",
                 tipsJsonPath: engineCdn + "/waifu-tips.json",
-                tipsJsPath: "/live2d/waifu-tips.js",
-                live2dCorePath: engineCdn + "/Core/live2dcubismcore.js",
+                tipsJsPath: engineCdn + "/waifu-tips.js",
+                live2dCorePath: engineCdn + "/Core/live2dcubismcore.min.js",
                 live2dSdkPath: engineCdn + "/live2d-sdk.js"
             },
             tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
@@ -1668,7 +1441,55 @@ class Cursor {
             });
         }
 
+        
+        const supportsGzipStream = typeof DecompressionStream === "function";
+        if (supportsGzipStream) {
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = function(input, init) {
+                const url = typeof input === "string" ? input : (input && input.url) || "";
+                if (url.endsWith(".moc3")) {
+                    return originalFetch(url + ".gz", init).then(function(response) {
+                        if (!response.ok || !response.body) {
+                            return originalFetch(input, init);
+                        }
+                        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+                        return new Response(stream, {
+                            status: 200,
+                            headers: { "Content-Type": "application/octet-stream" }
+                        });
+                    }).catch(function() {
+                        return originalFetch(input, init);
+                    });
+                }
+                return originalFetch(input, init);
+            };
+        }
+
+        
+        function preloadModelAssets() {
+            const modelHome = config.path.modelPath + "model/魔女/";
+            const mocUrl = modelHome + "魔女.moc3" + (supportsGzipStream ? ".gz" : "");
+            [
+                { href: config.path.modelPath + "model_list.json", as: "fetch" },
+                { href: modelHome + "魔女.model3.json", as: "fetch" },
+                { href: mocUrl, as: "fetch" },
+                { href: modelHome + "魔女.8192/texture_00.webp", as: "image" },
+                { href: modelHome + "魔女.8192/texture_01.webp", as: "image" }
+            ].forEach(function(item) {
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.as = item.as;
+                link.href = item.href;
+                if (item.as === "fetch" || item.as === "image") {
+                    link.crossOrigin = "anonymous";
+                }
+                document.head.appendChild(link);
+            });
+        }
+
         if (screen.width >= 768) {
+            preloadModelAssets();
+
             Promise.all([
                 loadExternalResource(config.path.cssPath, "css"),
                 loadExternalResource(config.path.live2dCorePath, "js"),
@@ -1720,41 +1541,50 @@ class Cursor {
 
 
 <script>
-window.initFlyingFish = function () {
-    const container = document.getElementById('jsi-flying-fish-container');
+(function () {
+    var container = document.getElementById('jsi-flying-fish-container');
     if (!container) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-     
-    const oldCanvas = container.querySelector('canvas');
-    if (oldCanvas) oldCanvas.remove();
+    var loading = false;
+    var loaded = false;
 
-     
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
-    script.onload = function () {
-        if (typeof RENDERER !== 'undefined') RENDERER.init();
-    };
-    document.head.appendChild(script);
-
-     
-    function checkBottom() {
-        const doc = document.documentElement;
-        const isBottom = (window.innerHeight + Math.ceil(window.pageYOffset))
-                         >= (doc.scrollHeight - 10);
-        document.body.classList.toggle('show-fish', isBottom);
+    function loadFish() {
+        if (loading || loaded) return;
+        loading = true;
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
+        script.onload = function () {
+            loaded = true;
+            if (typeof RENDERER !== 'undefined') RENDERER.init();
+        };
+        script.onerror = function () {
+            loading = false;
+        };
+        document.head.appendChild(script);
     }
 
-     
-    window.addEventListener('scroll', checkBottom);
-    checkBottom(); 
-};
+    function checkBottom() {
+        var doc = document.documentElement;
+        var isBottom = (window.innerHeight + Math.ceil(window.pageYOffset)) >= (doc.scrollHeight - 10);
+        document.body.classList.toggle('show-fish', isBottom);
+        if (isBottom) loadFish();
+    }
 
- 
-document.addEventListener('DOMContentLoaded', initFlyingFish);
+    function init() {
+        window.addEventListener('scroll', checkBottom, { passive: true });
+        window.addEventListener('resize', checkBottom, { passive: true });
+        checkBottom();
+    }
 
- 
-document.addEventListener('pjax:complete', initFlyingFish);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>
+
 
     </body>
 </html>
